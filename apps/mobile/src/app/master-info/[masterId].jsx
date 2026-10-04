@@ -14,6 +14,8 @@ import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { tintFor } from '@/utils/tint';
 import { getMasterPublic, listMasterServices, listMasterReviews, getBusiness } from '@/utils/supabase/catalog';
 import { t, tn } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
+import ReportReviewButton from '@/components/ReportReviewButton';
 
 function formatReviewDate(isoUtc) {
   const d = new Date(new Date(isoUtc).getTime() + 4 * 3600000);
@@ -26,6 +28,7 @@ const reviewsLabel = (n) => tn('plural.reviews', n);
 const yearsLabel = (n) => tn('plural.years', n);
 
 export default function MasterInfo() {
+  const safeTop = useSafeTop(8);
   const { masterId } = useLocalSearchParams();
   const [master, setMaster] = useState(null);
   const [business, setBusiness] = useState(null);
@@ -88,7 +91,7 @@ export default function MasterInfo() {
         {/* Обложка: фото мастера во всю ширину, как в макете. */}
         <View style={[styles.hero, { backgroundColor: tintFor(master.id)[0] }]}>
           {master.photo_url && <Image source={{ uri: master.photo_url }} style={styles.heroImg} contentFit="cover" />}
-          <PressableScale style={styles.backButton} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
+          <PressableScale style={[styles.backButton, { top: safeTop }]} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
             <ArrowLeft size={17} color={COLORS.ink} />
           </PressableScale>
         </View>
@@ -153,7 +156,10 @@ export default function MasterInfo() {
                       <StarBadge rating={r.rating} />
                     </View>
                     {r.comment ? <Text style={styles.reviewComment}>{r.comment}</Text> : null}
-                    <Text style={styles.reviewDate}>{formatReviewDate(r.created_at)}</Text>
+                    <View style={styles.reviewHeader}>
+                      <Text style={styles.reviewDate}>{formatReviewDate(r.created_at)}</Text>
+                      <ReportReviewButton reviewId={r.id} />
+                    </View>
                   </View>
                 ))}
               </View>
@@ -182,7 +188,6 @@ const styles = StyleSheet.create({
   backButton: {
     position: 'absolute',
     left: 20,
-    top: 52,
     width: 44,
     height: 44,
     borderRadius: RADIUS.sm,

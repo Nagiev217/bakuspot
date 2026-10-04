@@ -12,6 +12,7 @@ import { listMyReviews } from '@/utils/supabase/booking';
 import { dayMonthShort } from '@/utils/i18n/dates';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 function formatDate(iso) {
   const d = new Date(new Date(iso).getTime() + 4 * 3600e3);
@@ -19,6 +20,7 @@ function formatDate(iso) {
 }
 
 export default function MyReviews() {
+  const safeTop = useSafeTop(12);
   const uid = useAuthStore((s) => s.uid);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -40,7 +42,7 @@ export default function MyReviews() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -76,7 +78,7 @@ export default function MyReviews() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 44, height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   list: { padding: SPACING.xl, paddingTop: SPACING.sm, gap: SPACING.sm },

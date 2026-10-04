@@ -9,8 +9,10 @@ import NetInfo from '@react-native-community/netinfo';
 import { WifiOff } from 'lucide-react-native';
 import { COLORS, SPACING, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { t } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 export default function OfflineBanner() {
+  const safeTop = useSafeTop(8);
   const [offline, setOffline] = useState(false);
 
   useEffect(() => {
@@ -25,7 +27,7 @@ export default function OfflineBanner() {
   if (!offline) return null;
 
   return (
-    <View style={styles.banner}>
+    <View style={[styles.banner, { paddingTop: safeTop }]}>
       <WifiOff size={14} color={COLORS.white} />
       <Text style={styles.text}>{t('components_OfflineBanner.1')}</Text>
     </View>
@@ -38,7 +40,6 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    paddingTop: 52,
     paddingBottom: SPACING.sm,
     flexDirection: 'row',
     alignItems: 'center',

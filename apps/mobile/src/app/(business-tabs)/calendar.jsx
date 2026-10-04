@@ -14,6 +14,7 @@ import { listBusinessBookings, listBusinessHistory } from '@/utils/supabase/busi
 import { bakuToday, addDaysISO } from '@/components/DateTimeGrid';
 import { dowShort, dayMonthShort } from '@/utils/i18n/dates';
 import { t, tn } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1); // пилюля движется по экрану, не входит/выходит
 const DISPLAY_START = 9 * 60;
@@ -85,6 +86,7 @@ function useCalendarData(businessId, view, selectedDate) {
 }
 
 export default function BusinessCalendar() {
+  const safeTop = useSafeTop(10);
   const businessId = useAuthStore((s) => s.businessId);
   const [view, setView] = useState('day');
   const [dayIdx, setDayIdx] = useState(0);
@@ -136,7 +138,7 @@ export default function BusinessCalendar() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.headerBar}>
+      <View style={[styles.headerBar, { paddingTop: safeTop }]}>
         <View style={styles.headerRow}>
           <Text style={styles.title}>{t('common.26')}</Text>
           <View style={styles.segment}>
@@ -340,7 +342,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, padding: SPACING.xl, textAlign: 'center' },
   emptyText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.sub, padding: SPACING.xl },
-  headerBar: { paddingTop: 54, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.sm, borderBottomWidth: 1, borderBottomColor: COLORS.borderLight },
+  headerBar: { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.sm, borderBottomWidth: 1, borderBottomColor: COLORS.borderLight },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACING.md },
   title: { fontFamily: FONT.extrabold, fontSize: 22, color: COLORS.ink, letterSpacing: -0.5 },
   segment: { flexDirection: 'row', gap: 4, padding: 4, backgroundColor: COLORS.surface, borderRadius: 13, position: 'relative' },

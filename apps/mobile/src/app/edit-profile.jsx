@@ -13,8 +13,10 @@ import { getMyContact, updateProfile } from '@/utils/supabase/profile';
 import { normalizePhone, formatPhone } from '@/utils/phone';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 export default function EditProfile() {
+  const safeTop = useSafeTop(12);
   const uid = useAuthStore((s) => s.uid);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -71,7 +73,7 @@ export default function EditProfile() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -112,7 +114,7 @@ export default function EditProfile() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 44, height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   content: { padding: SPACING.xl, paddingTop: SPACING.sm, gap: SPACING.sm },

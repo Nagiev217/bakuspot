@@ -24,6 +24,7 @@ import { dowShort } from '@/utils/i18n/dates';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const HHMM_RE = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -39,6 +40,7 @@ function emptyWeek() {
 }
 
 export default function MasterDetail() {
+  const safeTop = useSafeTop(12, { modal: true });
   const { masterId } = useLocalSearchParams();
   const [name, setName] = useState('');
   const [bio, setBio] = useState('');
@@ -187,7 +189,7 @@ export default function MasterDetail() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => router.back()}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -293,7 +295,7 @@ export default function MasterDetail() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   content: { padding: SPACING.xl, paddingTop: SPACING.sm, gap: SPACING.md },

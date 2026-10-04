@@ -12,6 +12,7 @@ import { friendlyError } from '@/utils/errors';
 import { dowShort } from '@/utils/i18n/dates';
 import { t } from '@/utils/i18n';
 import { useAuthStore } from '@/utils/auth/store';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const DAYS_WINDOW = 14;
 
@@ -28,6 +29,7 @@ function dowOf(iso) {
 }
 
 export default function Reschedule() {
+  const safeTop = useSafeTop(8, { modal: true });
   const { bookingId } = useLocalSearchParams();
   const uid = useAuthStore((s) => s.uid);
   const [booking, setBooking] = useState(null);
@@ -139,7 +141,7 @@ export default function Reschedule() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.headerBar}>
+      <View style={[styles.headerBar, { paddingTop: safeTop }]}>
         <View style={styles.headerRow}>
           <PressableScale style={styles.backButton} onPress={() => router.back()}>
             <ArrowLeft size={17} color={COLORS.ink} />
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, padding: SPACING.xl, textAlign: 'center' },
   errorInline: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, marginBottom: SPACING.md },
-  headerBar: { paddingTop: 52, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  headerBar: { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
   backButton: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: FONT.bold, fontSize: 16, color: COLORS.ink, letterSpacing: -0.3 },

@@ -11,6 +11,7 @@ import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { getSetupStatus, publishBusiness } from '@/utils/supabase/business';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 function stepsFor(businessId, status) {
   return [
@@ -54,6 +55,7 @@ function stepsFor(businessId, status) {
 }
 
 export default function SalonSetupScreen() {
+  const safeTop = useSafeTop(12);
   const { businessId } = useLocalSearchParams();
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -109,7 +111,7 @@ export default function SalonSetupScreen() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={close} accessibilityLabel={t('salon_setup_businessId.15')}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -173,7 +175,7 @@ export default function SalonSetupScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
-  header: { paddingTop: 56, paddingHorizontal: SPACING.xl },
+  header: { paddingHorizontal: SPACING.xl },
   backButton: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   content: { padding: SPACING.xl, gap: SPACING.md, paddingBottom: 120 },
   title: { fontFamily: FONT.extrabold, fontSize: 26, color: COLORS.ink, letterSpacing: -0.6 },

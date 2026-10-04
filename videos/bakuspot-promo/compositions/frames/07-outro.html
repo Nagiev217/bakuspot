@@ -1,0 +1,45 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(assets/fonts/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; font-weight: 800; src: url(assets/fonts/Inter_700Bold.ttf); }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, IFB, sans-serif; -webkit-font-smoothing: antialiased; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#f07-outro-bg { position: absolute; inset: 0; background: #3D4EDB; }
+#f07-outro-mark { position: absolute; left: 432px; top: 560px; width: 216px; height: 216px; border-radius: 54px; background: #fff; display: flex; align-items: center; justify-content: center; }
+#f07-outro-check { stroke-dasharray: 30; stroke-dashoffset: 30; }
+#f07-outro-word { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-weight: 800; font-size: 162px; line-height: 1; letter-spacing: -6px; color: #fff; }
+.f07-outro-lt { display: inline-block; }
+#f07-outro-tag { position: absolute; left: 90px; right: 90px; top: 1070px; text-align: center; font-weight: 600; font-size: 52px; line-height: 1.35; color: rgba(255,255,255,.85); }
+#f07-outro-cta { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; }
+#f07-outro-ctap { display: inline-block; background: #fff; color: #3D4EDB; font-weight: 800; font-size: 54px; padding: 36px 96px; border-radius: 100px; box-shadow: 0 18px 50px rgba(11,17,32,.22); }
+
+  </style>
+  <div data-hf-id="hf-vonm" id="root" data-composition-id="07-outro" data-width="1080" data-height="1920" data-duration="4">
+
+    <div data-hf-id="hf-hh49" id="f07-outro-bg" class="clip" data-start="0" data-duration="4" data-track-index="0"></div>
+    <div data-hf-id="hf-urnq" id="f07-outro-mark"><svg data-hf-id="hf-jrgp" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#3D4EDB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path data-hf-id="hf-7n34" id="f07-outro-check" d="M20 6 9 17l-5-5" /></svg></div>
+    <div data-hf-id="hf-tuoh" id="f07-outro-word"><span data-hf-id="hf-vdmt" class="f07-outro-lt">B</span><span data-hf-id="hf-jur0" class="f07-outro-lt">a</span><span data-hf-id="hf-fvoq" class="f07-outro-lt">k</span><span data-hf-id="hf-f32o" class="f07-outro-lt">u</span><span data-hf-id="hf-pf1e" class="f07-outro-lt">S</span><span data-hf-id="hf-d3jj" class="f07-outro-lt">p</span><span data-hf-id="hf-hgwu" class="f07-outro-lt">o</span><span data-hf-id="hf-eorn" class="f07-outro-lt">t</span></div>
+    <div data-hf-id="hf-pei2" id="f07-outro-tag">Bakının salonları — bir toxunuşda</div>
+    <div data-hf-id="hf-qa7t" id="f07-outro-cta"><span data-hf-id="hf-qey7" id="f07-outro-ctap">Tətbiqi yüklə</span></div>
+
+  </div>
+  <script>
+    (function () {
+      const P = "#f07-outro-";
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(P + "mark", { scale: 0, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.7)" }, 0.05);
+      tl.fromTo(P + "check", { strokeDashoffset: 30 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.35);
+      tl.fromTo(document.querySelectorAll(P + "word .f07-outro-lt"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.04 }, 1.0);
+      tl.fromTo(P + "tag", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.75);
+      tl.fromTo(P + "ctap", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 2.45);
+
+      window.__timelines["07-outro"] = tl;
+    })();
+  </script>
+</template>

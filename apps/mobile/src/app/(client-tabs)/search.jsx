@@ -18,14 +18,15 @@ import { useReducedMotion } from '@/utils/useReducedMotion';
 import { t, tn } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { BAKU, hasLocation, distanceKm, formatDistance } from '@/utils/maps';
+import { useSafeTop } from '@/utils/useSafeTop';
 
-// Минимальная цена активной услуги салона — для «от N ₼».
+// Минимальная цена активной услуги салона — для «от N ₼» (считает сервер, 0037).
 function minPrice(b) {
-  const prices = (b.services || []).filter((x) => x.active).map((x) => Number(x.price));
-  return prices.length ? Math.min(...prices) : null;
+  return b.min_price == null ? null : Number(b.min_price);
 }
 
 export default function Search() {
+  const safeTop = useSafeTop(12);
   const { title, categoryId, q: initialQuery, map: openMap } = useLocalSearchParams();
   const [query, setQuery] = useState(initialQuery || '');
   const [businesses, setBusinesses] = useState([]);
@@ -118,7 +119,7 @@ export default function Search() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.headerBar}>
+      <View style={[styles.headerBar, { paddingTop: safeTop }]}>
         <View style={styles.titleRow}>
           <Text style={[styles.title, { flex: 1 }]}>{title || t('common.46')}</Text>
           <PressableScale style={styles.mapToggle} onPress={toggleMap}>
@@ -150,6 +151,7 @@ export default function Search() {
           {mapMode && (
             <View style={styles.mapBox}>
               <MapView
+                userInterfaceStyle="light"
                 ref={mapRef}
                 style={StyleSheet.absoluteFill}
                 initialRegion={{ ...(located[0] ? { latitude: located[0].lat, longitude: located[0].lng } : BAKU), latitudeDelta: 0.08, longitudeDelta: 0.08 }}
@@ -219,7 +221,6 @@ export default function Search() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   headerBar: {
-    paddingTop: 56,
     paddingHorizontal: SPACING.xl,
     paddingBottom: SPACING.md,
     borderBottomWidth: 1,

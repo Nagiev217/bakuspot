@@ -16,6 +16,7 @@ import PressableScale from '@/components/PressableScale';
 import { dowFull, dayMonth } from '@/utils/i18n/dates';
 import { t, tn } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 
 function formatTime(isoUtc) {
@@ -31,6 +32,7 @@ function formatDateLabel(iso) {
 }
 
 export default function BusinessToday() {
+  const safeTop = useSafeTop(12);
   const businessId = useAuthStore((s) => s.businessId);
   const isOwner = useAuthStore((s) => s.role === 'business_owner');
   const [business, setBusiness] = useState(null);
@@ -137,7 +139,7 @@ export default function BusinessToday() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: SPACING.xxl }}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <View>
           <Text style={styles.dateText}>{dateLabel}</Text>
           <Text style={styles.title}>{business?.name}</Text>
@@ -251,7 +253,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, padding: SPACING.xl, textAlign: 'center' },
-  header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl },
+  header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: SPACING.md, paddingHorizontal: SPACING.xl },
   dateText: { fontFamily: FONT.semibold, fontSize: TEXT_SIZE.sm, color: COLORS.sub },
   title: { fontFamily: FONT.extrabold, fontSize: 25, color: COLORS.ink, letterSpacing: -0.5, marginTop: 6 },
   avatarPlaceholder: { width: 44, height: 44, borderRadius: RADIUS.md, backgroundColor: COLORS.surface },

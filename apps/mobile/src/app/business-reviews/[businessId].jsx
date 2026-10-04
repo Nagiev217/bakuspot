@@ -13,6 +13,8 @@ import { listBusinessReviews } from '@/utils/supabase/business';
 import { dayMonthShort } from '@/utils/i18n/dates';
 import { t, tn } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
+import ReportReviewButton from '@/components/ReportReviewButton';
 
 function formatDate(iso) {
   const d = new Date(new Date(iso).getTime() + 4 * 3600e3);
@@ -20,6 +22,7 @@ function formatDate(iso) {
 }
 
 export default function BusinessReviews() {
+  const safeTop = useSafeTop(12);
   const { businessId } = useLocalSearchParams();
   const staffMasterId = useAuthStore((s) => (s.role === 'staff' ? s.masterId : null));
   const [reviews, setReviews] = useState([]);
@@ -71,7 +74,7 @@ export default function BusinessReviews() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -97,9 +100,12 @@ export default function BusinessReviews() {
                 <StarBadge rating={r.rating} />
               </View>
               {r.comment ? <Text style={styles.comment}>{r.comment}</Text> : null}
-              <Text style={styles.meta}>
-                {[r.bookings?.service_name, staffMasterId ? null : r.masters?.name, formatDate(r.created_at)].filter(Boolean).join(' · ')}
-              </Text>
+              <View style={styles.cardHeader}>
+                <Text style={[styles.meta, { flex: 1 }]} numberOfLines={1}>
+                  {[r.bookings?.service_name, staffMasterId ? null : r.masters?.name, formatDate(r.created_at)].filter(Boolean).join(' · ')}
+                </Text>
+                <ReportReviewButton reviewId={r.id} />
+              </View>
             </View>
           )}
         />
@@ -110,7 +116,7 @@ export default function BusinessReviews() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 44, height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   list: { padding: SPACING.xl, paddingTop: SPACING.sm, gap: SPACING.sm },

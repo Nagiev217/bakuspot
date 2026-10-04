@@ -44,6 +44,20 @@ export async function setBusinessStatus(businessId, status) {
   if (error) throw error;
 }
 
+// ── модерация отзывов (Apple 1.2, 0039) ──────────────────────────────────
+
+export async function listReviewReports() {
+  const { data, error } = await supabase.rpc('admin_list_review_reports');
+  if (error) throw error;
+  return data;
+}
+
+// action: hide | restore | dismiss | ban
+export async function moderateReview(reviewId, action) {
+  const { error } = await supabase.rpc('admin_moderate_review', { p_review_id: reviewId, p_action: action });
+  if (error) throw error;
+}
+
 // ── владелец: доступ мастеров ────────────────────────────────────────────
 
 export function grantStaffAccess({ businessId, masterId, email }) {
@@ -80,6 +94,7 @@ export function daysLeft(paidUntil) {
 
 // { label, tone } для бейджа подписки: tone = 'ok' | 'warn' | 'off'.
 export function subscriptionBadge({ status, paid_until: paidUntil }) {
+  if (status === 'closed') return { label: t('admin.closedByOwner'), tone: 'off' };
   if (status === 'blocked') return { label: t('utils_supabase_admin.1'), tone: 'off' };
   if (!paidUntil) return { label: t('utils_supabase_admin.2'), tone: 'ok' };
   const left = daysLeft(paidUntil);

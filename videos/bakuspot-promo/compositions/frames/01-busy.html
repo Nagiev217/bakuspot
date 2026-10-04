@@ -1,0 +1,43 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(assets/fonts/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; font-weight: 800; src: url(assets/fonts/Inter_700Bold.ttf); }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, IFB, sans-serif; -webkit-font-smoothing: antialiased; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#f01-busy-bg { position: absolute; inset: 0; background: #000; }
+#f01-busy-bars { position: absolute; left: 76px; right: 76px; top: 476px; display: flex; gap: 20px; }
+.f01-busy-bar { flex: 1; height: 6px; border-radius: 6px; background: #323A4B; }
+#f01-busy-tuut { position: absolute; left: 76px; top: 1128px; font-weight: 600; font-size: 38px; color: #5B6478; letter-spacing: 0.02em; }
+#f01-busy-word { position: absolute; left: 70px; top: 900px; font-weight: 800; font-size: 150px; line-height: 1; letter-spacing: -0.045em; color: #9AA3B5; }
+
+  </style>
+  <div data-hf-id="hf-5yr9" id="root" data-composition-id="01-busy" data-width="1080" data-height="1920" data-duration="3">
+
+    <div data-hf-id="hf-xu4o" id="f01-busy-bg" class="clip" data-start="0" data-duration="3" data-track-index="0"></div>
+    <div data-hf-id="hf-g0e9" id="f01-busy-bars"><div data-hf-id="hf-yum9" class="f01-busy-bar" id="f01-busy-b0"></div><div data-hf-id="hf-y2yg" class="f01-busy-bar" id="f01-busy-b1"></div><div data-hf-id="hf-8yg3" class="f01-busy-bar" id="f01-busy-b2"></div><div data-hf-id="hf-2sqa" class="f01-busy-bar" id="f01-busy-b3"></div></div>
+    <div data-hf-id="hf-6q2r" id="f01-busy-tuut">tuut… tuut… tuut…</div>
+    <div data-hf-id="hf-e255" id="f01-busy-word">Məşğuldur.</div>
+
+  </div>
+  <script>
+    (function () {
+      const P = "#f01-busy-";
+      const tl = gsap.timeline({ paused: true });
+
+      [0.15, 0.85, 1.55, 2.25].forEach(function (t, i) {
+        tl.fromTo(P + "b" + i, { backgroundColor: "#323A4B" }, { backgroundColor: "#9AA3B5", duration: 0.04, ease: "none" }, t);
+        tl.to(P + "b" + i, { backgroundColor: "#323A4B", duration: 0.12, ease: "power1.out" }, t + 0.35);
+      });
+      tl.fromTo(P + "tuut", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.3);
+      tl.fromTo(P + "word", { opacity: 0, scale: 1.08, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out", transformOrigin: "0% 50%" }, 2.0);
+      tl.to(P + "tuut", { opacity: 0.35, duration: 0.3 }, 2.0);
+
+      window.__timelines["01-busy"] = tl;
+    })();
+  </script>
+</template>

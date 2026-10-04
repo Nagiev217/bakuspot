@@ -1,0 +1,11 @@
+{
+  "provider": "heygen",
+  "speed": "1.0",
+  "lines": [],
+  "bgm": {
+    "mode": "retrieve",
+    "query": "upbeat pop corporate background, bright plucks and claps, positive mobile app commercial, full song",
+    "blob": "Bir toxunuş — və növbə təsdiqləndi. Zəng yox, 'sonra zəng edin' yox.",
+    "arc": "BAB — before (busy tone, WhatsApp limbo) → bridge (the app slides in under it) → after (one tap, one chime) → CTA"
+  }
+}

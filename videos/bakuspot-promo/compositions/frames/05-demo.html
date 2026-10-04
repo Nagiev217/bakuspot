@@ -1,0 +1,61 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(assets/fonts/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; font-weight: 800; src: url(assets/fonts/Inter_700Bold.ttf); }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, IFB, sans-serif; -webkit-font-smoothing: antialiased; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#f05-demo-bg { position: absolute; inset: 0; background: #F4F5F9; }
+#f05-demo-cap { position: absolute; left: 0; right: 0; top: 80px; text-align: center; }
+#f05-demo-capp { display: inline-block; background: #fff; color: #0B1120; font-weight: 800; font-size: 64px; letter-spacing: -0.03em; padding: 30px 74px; border-radius: 100px; box-shadow: 0 14px 44px rgba(11,17,32,.08); }
+#f05-demo-phone { position: absolute; left: 220px; top: 236px; width: 640px; height: 1340px; border-radius: 92px; background: #0B1120; padding: 20px; box-shadow: 0 40px 100px rgba(11,17,32,.22); }
+#f05-demo-screen { position: relative; width: 600px; height: 1300px; border-radius: 74px; overflow: hidden; background: #fff; }
+#f05-demo-strip { position: absolute; left: 0; top: 0; width: 2400px; height: 1300px; display: flex; }
+.f05-demo-s { width: 600px; height: 1298px; display: block; flex: none; }
+.f05-demo-rip { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 6px solid rgba(255,255,255,.95); background: rgba(61,78,219,.25); box-shadow: 0 0 0 2px rgba(61,78,219,.35); opacity: 0; }
+#f05-demo-press { position: absolute; left: 33px; top: 1178px; width: 534px; height: 84px; border-radius: 30px; background: #1F2BA8; opacity: 0; }
+
+  </style>
+  <div data-hf-id="hf-6is0" id="root" data-composition-id="05-demo" data-width="1080" data-height="1920" data-duration="6">
+
+    <div data-hf-id="hf-d6d5" id="f05-demo-bg" class="clip" data-start="0" data-duration="6" data-track-index="0"></div>
+    <div data-hf-id="hf-rulz" id="f05-demo-cap"><span data-hf-id="hf-bzph" id="f05-demo-capp">4 addım. Zəngsiz.</span></div>
+    <div data-hf-id="hf-6gan" id="f05-demo-phone"><div data-hf-id="hf-ggj5" id="f05-demo-screen">
+      <div data-hf-id="hf-qjj0" id="f05-demo-strip" data-layout-allow-overflow="">
+        <img data-hf-id="hf-8qxs" class="f05-demo-s" src="assets/app/03-service.png" alt=""><img data-hf-id="hf-eqpm" class="f05-demo-s" src="assets/app/04-master.png" alt=""><img data-hf-id="hf-982v" class="f05-demo-s" src="assets/app/05-date.png" alt=""><img data-hf-id="hf-2nvh" class="f05-demo-s" src="assets/app/06-time.png" alt="">
+      </div>
+      <div data-hf-id="hf-qnka" id="f05-demo-press"></div>
+      <div data-hf-id="hf-0itr" class="f05-demo-rip" id="f05-demo-r0" style="left:300px;top:367px"></div>
+      <div data-hf-id="hf-hcg4" class="f05-demo-rip" id="f05-demo-r1" style="left:300px;top:262px"></div>
+      <div data-hf-id="hf-e182" class="f05-demo-rip" id="f05-demo-r2" style="left:360px;top:425px"></div>
+      <div data-hf-id="hf-hak3" class="f05-demo-rip" id="f05-demo-r3" style="left:93px;top:640px"></div>
+      <div data-hf-id="hf-83m8" class="f05-demo-rip" id="f05-demo-r4" style="left:300px;top:1220px"></div>
+    </div></div>
+
+  </div>
+  <script>
+    (function () {
+      const P = "#f05-demo-";
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(P + "phone", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo(P + "phone", { y: 0 }, { y: -12, duration: 5.5, ease: "none", immediateRender: false }, 0.5);
+      tl.fromTo(P + "capp", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      [[0.7, "r0"], [2.1, "r1"], [3.5, "r2"], [4.8, "r3"], [5.4, "r4"]].forEach(function (r) {
+        tl.fromTo(P + r[1], { opacity: 0.95, scale: 0.5 }, { opacity: 0, scale: 1.9, duration: 0.5, ease: "power2.out", immediateRender: false }, r[0]);
+      });
+      [1.4, 2.8, 4.2].forEach(function (t, i) {
+        tl.fromTo(P + "strip", { x: -600 * i }, { x: -600 * (i + 1), duration: 0.38, ease: "power2.inOut", immediateRender: false }, t);
+      });
+      tl.set(P + "strip", { x: 0 }, 0);
+      tl.fromTo(P + "press", { opacity: 0 }, { opacity: 0.35, duration: 0.08 }, 5.4);
+      tl.to(P + "press", { opacity: 0, duration: 0.25 }, 5.55);
+
+      window.__timelines["05-demo"] = tl;
+    })();
+  </script>
+</template>

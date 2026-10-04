@@ -1,0 +1,60 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(assets/fonts/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; font-weight: 800; src: url(assets/fonts/Inter_700Bold.ttf); }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, IFB, sans-serif; -webkit-font-smoothing: antialiased; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#f02-calls-bg { position: absolute; inset: 0; background: #1A1F2B; }
+#f02-calls-call { position: absolute; left: 0; right: 0; top: 210px; text-align: center; }
+#f02-calls-av { position: relative; width: 280px; height: 280px; margin: 0 auto; }
+#f02-calls-avc { position: absolute; inset: 0; border-radius: 50%; background: #252B39; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 104px; color: #5F687C; }
+#f02-calls-ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid #4A5265; }
+#f02-calls-name { margin-top: 56px; font-weight: 800; font-size: 76px; color: #C3CAD7; letter-spacing: -0.02em; }
+#f02-calls-status { margin-top: 12px; font-weight: 600; font-size: 44px; color: #9AA3B5; }
+#f02-calls-count { position: absolute; left: 76px; top: 960px; height: 140px; width: 930px; }
+.f02-calls-c { position: absolute; left: 0; top: 0; font-weight: 800; font-size: 120px; line-height: 1.1; letter-spacing: -0.04em; color: #C3CAD7; opacity: 0; }
+#f02-calls-again { position: absolute; left: 76px; top: 1190px; font-weight: 800; font-size: 88px; letter-spacing: -0.035em; color: #9AA3B5; }
+#f02-calls-end { position: absolute; left: 452px; top: 1390px; width: 176px; height: 176px; border-radius: 50%; background: #6B2E35; display: flex; align-items: center; justify-content: center; }
+
+  </style>
+  <div data-hf-id="hf-668u" id="root" data-composition-id="02-calls" data-width="1080" data-height="1920" data-duration="4.5">
+
+    <div data-hf-id="hf-a5h3" id="f02-calls-bg" class="clip" data-start="0" data-duration="4.5" data-track-index="0"></div>
+    <div data-hf-id="hf-ktr4" id="f02-calls-call">
+      <div data-hf-id="hf-887h" id="f02-calls-av"><div data-hf-id="hf-wuou" id="f02-calls-ring"></div><div data-hf-id="hf-o6w5" id="f02-calls-avc">S</div></div>
+      <div data-hf-id="hf-pxja" id="f02-calls-name">Salon</div>
+      <div data-hf-id="hf-0yvj" id="f02-calls-status">zəng edilir…</div>
+    </div>
+    <div data-hf-id="hf-ar2l" id="f02-calls-count"><div data-hf-id="hf-oz3f" class="f02-calls-c" id="f02-calls-c1">1-ci cəhd</div><div data-hf-id="hf-0nn7" class="f02-calls-c" id="f02-calls-c2">2-ci cəhd</div><div data-hf-id="hf-73o2" class="f02-calls-c" id="f02-calls-c3">3-cü cəhd</div></div>
+    <div data-hf-id="hf-32tf" id="f02-calls-again">Yenə məşğuldur.</div>
+    <div data-hf-id="hf-mbqv" id="f02-calls-end"><svg data-hf-id="hf-f9wa" width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#E7B3B9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path data-hf-id="hf-l1d0" d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" /><line data-hf-id="hf-5580" x1="22" y1="2" x2="2" y2="22" /></svg></div>
+
+  </div>
+  <script>
+    (function () {
+      const P = "#f02-calls-";
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(P + "call", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+      [0.3, 1.1, 1.9, 2.7].forEach(function (t) {
+        tl.fromTo(P + "ring", { scale: 1, opacity: 0.6 }, { scale: 1.16, opacity: 0, duration: 0.75, ease: "power1.out" }, t);
+      });
+      [[1.2, "c1"], [1.8, "c2"], [2.4, "c3"]].forEach(function (s, i, a) {
+        tl.set(P + s[1], { opacity: 1 }, s[0]);
+        if (i > 0) tl.set(P + a[i - 1][1], { opacity: 0 }, s[0]);
+        tl.fromTo(P + "call", { x: -12 }, { x: 0, duration: 0.26, ease: "elastic.out(1.2, 0.25)", immediateRender: false }, s[0]);
+        tl.fromTo(P + s[1], { y: 18 }, { y: 0, duration: 0.18, ease: "power2.out" }, s[0]);
+      });
+      tl.fromTo(P + "again", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.0);
+      tl.fromTo(P + "end", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.15);
+      tl.to(P + "status", { opacity: 0.5, duration: 0.3 }, 3.0);
+
+      window.__timelines["02-calls"] = tl;
+    })();
+  </script>
+</template>

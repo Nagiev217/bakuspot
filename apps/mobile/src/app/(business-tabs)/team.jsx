@@ -18,8 +18,10 @@ import { bakuToday } from '@/components/DateTimeGrid';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 export default function BusinessTeam() {
+  const safeTop = useSafeTop(12);
   const businessId = useAuthStore((s) => s.businessId);
   const [masters, setMasters] = useState([]);
   const [offToday, setOffToday] = useState({});
@@ -176,7 +178,7 @@ export default function BusinessTeam() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <Text style={styles.title}>{t('common.35')}</Text>
         <PressableScale style={styles.addButton} onPress={() => setAddingName((v) => (v === null ? '' : null))}>
           <Plus size={18} color={COLORS.white} />
@@ -290,7 +292,7 @@ export default function BusinessTeam() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.sm },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.sm },
   title: { fontFamily: FONT.extrabold, fontSize: 25, color: COLORS.ink, letterSpacing: -0.5 },
   addButton: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.indigo, alignItems: 'center', justifyContent: 'center' },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, paddingHorizontal: SPACING.xl },

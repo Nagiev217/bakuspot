@@ -9,6 +9,7 @@ import { listAllBusinessesAdmin, subscriptionBadge } from '@/utils/supabase/admi
 import { friendlyError } from '@/utils/errors';
 import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { t } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const TONE = {
   ok: { bg: '#E8F7EE', fg: COLORS.success },
@@ -17,6 +18,7 @@ const TONE = {
 };
 
 export default function AdminBusinesses() {
+  const safeTop = useSafeTop(12);
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -38,7 +40,7 @@ export default function AdminBusinesses() {
     : items;
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { paddingTop: safeTop }]}>
       <Text style={styles.title}>{t('common.13')}</Text>
       <View style={styles.search}>
         <Search size={17} color={COLORS.sub} />
@@ -97,7 +99,7 @@ export default function AdminBusinesses() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: COLORS.white, paddingHorizontal: SPACING.xl, paddingTop: 56 },
+  screen: { flex: 1, backgroundColor: COLORS.white, paddingHorizontal: SPACING.xl },
   title: { fontFamily: FONT.extrabold, fontSize: TEXT_SIZE.xxl, color: COLORS.ink, letterSpacing: -0.6, marginBottom: SPACING.lg },
   search: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm, height: 48, paddingHorizontal: SPACING.md, backgroundColor: COLORS.surface, borderRadius: RADIUS.md, marginBottom: SPACING.lg },
   searchInput: { flex: 1, fontFamily: FONT.medium, fontSize: TEXT_SIZE.md, color: COLORS.ink },

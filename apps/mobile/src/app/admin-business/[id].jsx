@@ -20,6 +20,7 @@ import { friendlyError } from '@/utils/errors';
 import { getSetupStatus } from '@/utils/supabase/business';
 import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { t } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const EXTEND = [1, 3, 6, 12];
 const setupSteps = () => [
@@ -32,6 +33,7 @@ const setupSteps = () => [
 ];
 
 export default function AdminBusinessCard() {
+  const safeTop = useSafeTop(12);
   const { id } = useLocalSearchParams();
   const [b, setB] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -118,7 +120,7 @@ export default function AdminBusinessCard() {
   const badge = subscriptionBadge(b);
 
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
+    <ScrollView contentContainerStyle={[styles.screen, { paddingTop: safeTop }]}>
       <View style={styles.header}>
         <PressableScale style={styles.back} onPress={() => router.back()}>
           <ArrowLeft size={17} color={COLORS.ink} />
@@ -161,9 +163,11 @@ export default function AdminBusinessCard() {
         <Text style={styles.value}>{b.owner_name || '—'}</Text>
         <Text style={styles.muted} selectable>{b.owner_email || '—'}</Text>
         {b.owner_phone ? <Text style={styles.muted} selectable>{b.owner_phone}</Text> : null}
-        <PressableScale style={styles.outline} onPress={resetOwner} disabled={busy}>
-          <Text style={styles.outlineText}>{t('admin_business_id.19')}</Text>
-        </PressableScale>
+        {b.owner_id ? (
+          <PressableScale style={styles.outline} onPress={resetOwner} disabled={busy}>
+            <Text style={styles.outlineText}>{t('admin_business_id.19')}</Text>
+          </PressableScale>
+        ) : null}
       </View>
 
       {creds && (
@@ -183,11 +187,14 @@ export default function AdminBusinessCard() {
         <PressableScale style={styles.outline} onPress={() => router.push(`/salon/${b.id}`)}>
           <Text style={styles.outlineText}>{t('admin_business_id.22')}</Text>
         </PressableScale>
-        <PressableScale style={[styles.outline, b.status === 'active' && styles.danger]} onPress={toggleBlock} disabled={busy}>
-          <Text style={[styles.outlineText, b.status === 'active' && { color: COLORS.danger }]}>
-            {b.status === 'active' ? t('admin_business_id.11') : t('admin_business_id.12')}
-          </Text>
-        </PressableScale>
+        {/* Салон, закрытый удалением аккаунта владельца (0039), вернуть нельзя — владельца больше нет. */}
+        {b.status !== 'closed' ? (
+          <PressableScale style={[styles.outline, b.status === 'active' && styles.danger]} onPress={toggleBlock} disabled={busy}>
+            <Text style={[styles.outlineText, b.status === 'active' && { color: COLORS.danger }]}>
+              {b.status === 'active' ? t('admin_business_id.11') : t('admin_business_id.12')}
+            </Text>
+          </PressableScale>
+        ) : null}
       </View>
 
       {busy && <ActivityIndicator color={COLORS.indigo} />}
@@ -196,7 +203,7 @@ export default function AdminBusinessCard() {
 }
 
 const styles = StyleSheet.create({
-  screen: { padding: SPACING.xl, paddingTop: 56, gap: SPACING.md, backgroundColor: COLORS.white, flexGrow: 1 },
+  screen: { padding: SPACING.xl, gap: SPACING.md, backgroundColor: COLORS.white, flexGrow: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
   header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, marginBottom: SPACING.sm },
   back: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },

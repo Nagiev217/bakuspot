@@ -38,6 +38,7 @@ import SignInPrompt from '@/components/SignInPrompt';
 import LanguagePicker from '@/components/LanguagePicker';
 import { t, LANGUAGES, useLang, setLang } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 function initials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -45,6 +46,7 @@ function initials(name) {
 }
 
 export default function ProfileScreen() {
+  const safeTop = useSafeTop(12);
   const { uid, role, businessId, mode, setMode } = useAuthStore();
   const lang = useLang((s) => s.lang);
   const segments = useSegments();
@@ -114,7 +116,9 @@ export default function ProfileScreen() {
 
   // Двухшаговое подтверждение — необратимое действие.
   function handleDeleteAccount() {
-    Alert.alert(t('components_ProfileScreen.4'), t('components_ProfileScreen.5'), [
+    // Владелец: удаление закрывает салон и отменяет будущие записи (0039) — говорим об этом прямо.
+    const warning = role === 'business_owner' ? t('profile.deleteOwnerText') : t('components_ProfileScreen.5');
+    Alert.alert(t('components_ProfileScreen.4'), warning, [
       { text: t('common.23'), style: 'cancel' },
       {
         text: t('common.63'),
@@ -144,7 +148,7 @@ export default function ProfileScreen() {
   // Гость — приглашение войти, язык и юридические ссылки.
   if (!uid) {
     return (
-      <View style={styles.guest}>
+      <View style={[styles.guest, { paddingTop: safeTop }]}>
         <Text style={styles.title}>{t('common.14')}</Text>
         <SignInPrompt title={t('components_ProfileScreen.10')} subtitle={t('components_ProfileScreen.11')} redirect="/(client-tabs)/profile" />
         <LanguagePicker />
@@ -180,7 +184,7 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
-      <View style={styles.top}>
+      <View style={[styles.top, { paddingTop: safeTop }]}>
         <Text style={styles.title}>{t('common.14')}</Text>
 
         <View style={styles.userRow}>
@@ -327,8 +331,8 @@ function roleLabel(role) {
 
 const styles = StyleSheet.create({
   screen: { flexGrow: 1, paddingBottom: 30, backgroundColor: COLORS.white },
-  guest: { flex: 1, padding: SPACING.xl, paddingTop: 56, backgroundColor: COLORS.white },
-  top: { paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: 4 },
+  guest: { flex: 1, padding: SPACING.xl, backgroundColor: COLORS.white },
+  top: { paddingHorizontal: SPACING.xl, paddingBottom: 4 },
   title: { fontFamily: FONT.extrabold, fontSize: 26, color: COLORS.ink, letterSpacing: -0.8, lineHeight: 32 },
   userRow: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 20 },
   avatar: { width: 72, height: 72, borderRadius: 26, backgroundColor: '#DCE1F0', alignItems: 'center', justifyContent: 'center' },

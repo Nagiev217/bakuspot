@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1A1F2B;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-coex" id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <div data-hf-id="hf-q133" id="el-01-busy" class="scene" data-composition-id="01-busy" data-composition-src="compositions/frames/01-busy.html" data-start="0" data-duration="3" data-track-index="0"></div>
+
+      <div data-hf-id="hf-j7b6" id="el-02-calls" class="scene" data-composition-id="02-calls" data-composition-src="compositions/frames/02-calls.html" data-start="3" data-duration="4.5" data-track-index="1"></div>
+
+      <div data-hf-id="hf-36wd" id="el-03-chat" class="scene" data-composition-id="03-chat" data-composition-src="compositions/frames/03-chat.html" data-start="7" data-duration="5" data-track-index="0"></div>
+
+      <div data-hf-id="hf-pxay" id="el-04-split" class="scene" data-composition-id="04-split" data-composition-src="compositions/frames/04-split.html" data-start="12" data-duration="4" data-track-index="1"></div>
+
+      <div data-hf-id="hf-v5fx" id="el-05-demo" class="scene" data-composition-id="05-demo" data-composition-src="compositions/frames/05-demo.html" data-start="16" data-duration="6" data-track-index="0"></div>
+
+      <div data-hf-id="hf-1ncl" id="el-06-confirmed" class="scene" data-composition-id="06-confirmed" data-composition-src="compositions/frames/06-confirmed.html" data-start="22" data-duration="4.5" data-track-index="1"></div>
+
+      <div data-hf-id="hf-izda" id="el-07-outro" class="scene" data-composition-id="07-outro" data-composition-src="compositions/frames/07-outro.html" data-start="26" data-duration="4" data-track-index="0"></div>
+
+      <!-- BGM -->
+      <audio data-hf-id="hf-b1t4" id="el-bgm" src="assets/audio/mix.wav" data-start="0" data-duration="30" data-track-index="11" data-volume="1"></audio>
+
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      // ── frame transitions (injected by transitions.mjs) ──
+      (function () { var tl = window.__timelines["main"];
+        tl.to("#el-02-calls", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 7);
+        tl.fromTo("#el-03-chat", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 7);
+        tl.to("#el-06-confirmed", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 26);
+        tl.fromTo("#el-07-outro", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 26);
+        tl.to({}, { duration: 30 }, 0); // full-span anchor — main.duration() == composition total (Studio master duration)
+      })();
+    </script>
+  </body>
+</html>

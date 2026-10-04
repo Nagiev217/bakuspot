@@ -40,6 +40,12 @@ export async function updateReview(reviewId, { rating, comment }) {
   if (error) throw error;
 }
 
+// Жалоба на чужой отзыв (Apple 1.2, 0039): spam | offensive | fake | other.
+export async function reportReview(reviewId, reason) {
+  const { error } = await supabase.rpc('report_review', { p_review_id: reviewId, p_reason: reason });
+  if (error) throw error;
+}
+
 export async function deleteReview(reviewId) {
   const { error } = await supabase.from('reviews').delete().eq('id', reviewId);
   if (error) throw error;

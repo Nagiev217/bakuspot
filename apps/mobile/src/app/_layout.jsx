@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { Stack, router } from 'expo-router';
+import { Stack, router, ThemeProvider, DefaultTheme } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import {
   useFonts,
@@ -21,6 +21,8 @@ import PressableScale from '@/components/PressableScale';
 import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { t, useLang, loadSavedLang, takeReturnRoute } from '@/utils/i18n';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
+
+const NAV_THEME = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: COLORS.white, card: COLORS.white } };
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -141,10 +143,13 @@ export default function RootLayout() {
 
   return (
     <KeyboardProvider>
-    <View style={{ flex: 1 }}>
+    {/* Белый фон навигации: без темы React Navigation красит подложку экранов
+        в серый rgb(242,242,242), и он проступал при оттягивании списка (iOS bounce). */}
+    <ThemeProvider value={NAV_THEME}>
+    <View style={{ flex: 1, backgroundColor: COLORS.white }}>
       {/* key={lang}: при смене языка навигация перемонтируется и все экраны
           перечитывают тексты (t() — обычная функция, не хук). */}
-      <Stack key={lang} screenOptions={{ headerShown: false, gestureEnabled: false }}>
+      <Stack key={lang} screenOptions={{ headerShown: false, gestureEnabled: false, contentStyle: { backgroundColor: COLORS.white } }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(auth)" />
         {/* fade — переключение Client/Business mode (switchMode делает
@@ -179,6 +184,7 @@ export default function RootLayout() {
       </Stack>
       <OfflineBanner />
     </View>
+    </ThemeProvider>
     </KeyboardProvider>
   );
 }

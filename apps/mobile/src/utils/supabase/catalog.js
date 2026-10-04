@@ -9,56 +9,26 @@ export async function listCategories() {
   return data;
 }
 
-// Каталог показывает только то, что видит гость: активный, опубликованный
-// (0024) салон с неистёкшей подпиской (0022). RLS это уже гарантирует для
-// гостя и обычного клиента, но admin и участники салона по RLS видят и
-// неопубликованные/просроченные салоны — в клиентском режиме им их
-// показывать нельзя, поэтому те же условия дублируются в запросе.
-function bakuTodayISO() {
-  return new Date(Date.now() + 4 * 3600000).toISOString().slice(0, 10);
-}
-
-function onlyPublic(q, prefix = '') {
-  return q
-    .eq(`${prefix}status`, 'active')
-    .not(`${prefix}published_at`, 'is', null)
-    .or(`paid_until.is.null,paid_until.gte.${bakuTodayISO()}`, prefix ? { referencedTable: prefix.slice(0, -1) } : undefined);
-}
-
+// Каталог и поиск — одна серверная функция catalog_businesses (0037). Она
+// отдаёт только то, что видит гость: активный, опубликованный (0024) салон с
+// неистёкшей подпиской (0022) — даже admin и участникам салона, которые по RLS
+// видят и неопубликованные, — и готовую min_price для «от N ₼». Раньше сюда
+// тянулись все услуги каждого салона с построчной проверкой RLS — под
+// нагрузкой это было в ~3.5 раза дороже (scripts/load-test.js).
 export async function listBusinesses({ city, categoryId } = {}) {
-  let q = onlyPublic(supabase.from('businesses').select('id, name, city, district, category_id, logo_url, address, lat, lng, services(price, active)'));
-  if (city) q = q.eq('city', city);
-  if (categoryId) q = q.eq('category_id', categoryId);
-  const { data, error } = await q.order('name');
+  const { data, error } = await supabase.rpc('catalog_businesses', { p_category_id: categoryId || null, p_query: null });
   if (error) throw error;
-  return data;
+  return city ? data.filter((b) => b.city === city) : data;
 }
 
-// Поиск по названию салона ИЛИ названию услуги (напр. "стрижка" находит
-// салон, где такая услуга есть, даже если само название салона другое).
-// Два простых запроса и склейка по id вместо full-text search — каталог
-// на этой стадии маленький, ilike достаточно.
+// Поиск по названию салона ИЛИ названию активной услуги (напр. "стрижка"
+// находит салон, где такая услуга есть, даже если само название другое).
 export async function searchBusinesses(query, { categoryId } = {}) {
   const q = query?.trim();
   if (!q) return listBusinesses({ categoryId });
-
-  let byName = onlyPublic(supabase.from('businesses').select('id, name, city, district, category_id, logo_url, address, lat, lng, services(price, active)')).ilike('name', `%${q}%`);
-  if (categoryId) byName = byName.eq('category_id', categoryId);
-
-  let byService = onlyPublic(
-    supabase.from('services').select('business:businesses!inner(id, name, city, district, category_id, status, logo_url, address, lat, lng, services(price, active))'),
-    'business.'
-  ).ilike('name', `%${q}%`);
-  if (categoryId) byService = byService.eq('business.category_id', categoryId);
-
-  const [{ data: named, error: e1 }, { data: viaService, error: e2 }] = await Promise.all([byName, byService]);
-  if (e1) throw e1;
-  if (e2) throw e2;
-
-  const byId = new Map();
-  for (const b of named) byId.set(b.id, b);
-  for (const row of viaService) byId.set(row.business.id, row.business);
-  return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const { data, error } = await supabase.rpc('catalog_businesses', { p_category_id: categoryId || null, p_query: q });
+  if (error) throw error;
+  return data;
 }
 
 export async function getBusiness(businessId) {

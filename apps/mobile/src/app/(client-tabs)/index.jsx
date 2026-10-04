@@ -18,6 +18,7 @@ import { t, categoryName } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { hasLocation, distanceKm, formatDistance } from '@/utils/maps';
 import { getRecentSalons } from '@/utils/recent';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const NEARBY_KM = 15;
 
@@ -54,6 +55,7 @@ function SalonCard({ b, distance, compact, index, reducedMotion }) {
 }
 
 export default function Home() {
+  const safeTop = useSafeTop(12);
   const [categories, setCategories] = useState([]);
   const [businesses, setBusinesses] = useState([]);
   const [recentIds, setRecentIds] = useState([]);
@@ -141,7 +143,7 @@ export default function Home() {
       contentContainerStyle={{ paddingBottom: SPACING.xxl }}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={load} tintColor={COLORS.indigo} />}
     >
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <View style={{ flex: 1 }}>
           <Text style={styles.location}>{t('common.1')}</Text>
           <Text style={styles.title}>
@@ -261,7 +263,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: SPACING.md,
-    paddingTop: 56,
     paddingHorizontal: SPACING.xl,
     paddingBottom: SPACING.md,
   },

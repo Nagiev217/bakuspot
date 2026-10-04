@@ -1,0 +1,83 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(assets/fonts/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; font-weight: 800; src: url(assets/fonts/Inter_700Bold.ttf); }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, IFB, sans-serif; -webkit-font-smoothing: antialiased; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#f03-chat-bg { position: absolute; inset: 0; background: #1A1F2B; }
+#f03-chat-since { position: absolute; left: 76px; top: 1520px; font-weight: 600; font-size: 38px; color: #9AA3B5; opacity: 0.7; }
+
+#f03-chat-chat { position: absolute; left: 0; right: 0; top: 0; height: 1100px; transform-origin: 50% 0%; }
+#f03-chat-head { position: absolute; left: 0; right: 0; top: 0; height: 260px; background: #141822; }
+#f03-chat-hav { position: absolute; left: 76px; top: 150px; width: 84px; height: 84px; border-radius: 50%; background: #252B39; }
+#f03-chat-hname { position: absolute; left: 186px; top: 150px; font-weight: 800; font-size: 44px; color: #C3CAD7; }
+#f03-chat-hstat { position: absolute; left: 186px; top: 204px; font-weight: 600; font-size: 30px; color: #9AA3B5; }
+#f03-chat-hstat2 { position: absolute; left: 186px; top: 204px; font-weight: 600; font-size: 30px; color: #9AA3B5; }
+#f03-chat-clock { position: absolute; right: 76px; top: 160px; width: 200px; height: 64px; }
+.f03-chat-tm { position: absolute; right: 0; top: 0; font-weight: 800; font-size: 54px; color: #C3CAD7; }
+.f03-chat-bub { position: absolute; padding: 32px 42px; border-radius: 42px; font-weight: 600; font-size: 46px; line-height: 1.3; }
+.f03-chat-ts { display: block; text-align: right; font-size: 30px; opacity: 0.6; margin-top: 10px; }
+#f03-chat-me { right: 76px; top: 360px; background: #2F4A3A; color: #C9D6CC; border-bottom-right-radius: 10px; }
+#f03-chat-them { left: 76px; top: 580px; background: #252B39; color: #9AA3B5; border-bottom-left-radius: 10px; min-width: 620px; }
+#f03-chat-dots { left: 76px; top: 800px; background: #252B39; border-bottom-left-radius: 10px; display: flex; gap: 18px; padding: 40px 46px; }
+.f03-chat-dot { width: 20px; height: 20px; border-radius: 50%; background: #9AA3B5; opacity: 0.35; }
+#f03-chat-wait { position: absolute; left: 76px; top: 1360px; font-weight: 800; font-size: 108px; letter-spacing: -0.04em; color: #C3CAD7; }
+
+  </style>
+  <div data-hf-id="hf-hsfm" id="root" data-composition-id="03-chat" data-width="1080" data-height="1920" data-duration="5">
+
+    <div data-hf-id="hf-aj57" id="f03-chat-bg" class="clip" data-start="0" data-duration="5" data-track-index="0"></div>
+
+    <div data-hf-id="hf-cqfk" id="f03-chat-chat">
+      <div data-hf-id="hf-w2g0" id="f03-chat-head">
+        <div data-hf-id="hf-y9mf" id="f03-chat-hav"></div><div data-hf-id="hf-tknc" id="f03-chat-hname">Salon</div>
+        <div data-hf-id="hf-f14d" id="f03-chat-hstat">onlayn</div><div data-hf-id="hf-y2w9" id="f03-chat-hstat2">yazır…</div>
+        <div data-hf-id="hf-uij4" id="f03-chat-clock"><div data-hf-id="hf-rjyl" class="f03-chat-tm" id="f03-chat-t1">14:02</div><div data-hf-id="hf-zmtw" class="f03-chat-tm" id="f03-chat-t2">15:30</div><div data-hf-id="hf-08eu" class="f03-chat-tm" id="f03-chat-t3">17:40</div></div>
+      </div>
+      <div data-hf-id="hf-bueo" class="f03-chat-bub" id="f03-chat-me">Salam! Şənbə 15:00 boşdur?<span data-hf-id="hf-t4hc" class="f03-chat-ts">14:02</span></div>
+      <div data-hf-id="hf-2j6p" class="f03-chat-bub" id="f03-chat-them"><span data-hf-id="hf-7lil" id="f03-chat-typed"><span data-hf-id="hf-maz2" class="f03-chat-ch">U</span><span data-hf-id="hf-2a50" class="f03-chat-ch">s</span><span data-hf-id="hf-2og1" class="f03-chat-ch">t</span><span data-hf-id="hf-7ufe" class="f03-chat-ch">a</span><span data-hf-id="hf-91ch" class="f03-chat-ch">d</span><span data-hf-id="hf-65ce" class="f03-chat-ch">a</span><span data-hf-id="hf-d0er" class="f03-chat-ch">n</span><span data-hf-id="hf-wylr" class="f03-chat-ch"> </span><span data-hf-id="hf-z7cc" class="f03-chat-ch">s</span><span data-hf-id="hf-deps" class="f03-chat-ch">o</span><span data-hf-id="hf-1vtz" class="f03-chat-ch">r</span><span data-hf-id="hf-32r2" class="f03-chat-ch">u</span><span data-hf-id="hf-shn4" class="f03-chat-ch">ş</span><span data-hf-id="hf-vyr6" class="f03-chat-ch">u</span><span data-hf-id="hf-88qf" class="f03-chat-ch">b</span><span data-hf-id="hf-v9zj" class="f03-chat-ch"> </span><span data-hf-id="hf-4nz6" class="f03-chat-ch">y</span><span data-hf-id="hf-6jnf" class="f03-chat-ch">a</span><span data-hf-id="hf-52a7" class="f03-chat-ch">z</span><span data-hf-id="hf-6xyg" class="f03-chat-ch">a</span><span data-hf-id="hf-9ibr" class="f03-chat-ch">r</span><span data-hf-id="hf-45t9" class="f03-chat-ch">a</span><span data-hf-id="hf-cm3q" class="f03-chat-ch">m</span></span><span data-hf-id="hf-2wyn" class="f03-chat-ts" id="f03-chat-ts2">14:09</span></div>
+      <div data-hf-id="hf-umer" class="f03-chat-bub" id="f03-chat-dots"><div data-hf-id="hf-e7j9" class="f03-chat-dot" id="f03-chat-d0"></div><div data-hf-id="hf-dfvg" class="f03-chat-dot" id="f03-chat-d1"></div><div data-hf-id="hf-m3rb" class="f03-chat-dot" id="f03-chat-d2"></div></div>
+    </div>
+    <div data-hf-id="hf-tyfe" id="f03-chat-wait">Və gözləyirsən.</div>
+
+    <div data-hf-id="hf-fy1n" id="f03-chat-since">14:02 → 17:40</div>
+
+  </div>
+  <script>
+    (function () {
+      const P = "#f03-chat-";
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set([P + "t2", P + "t3", P + "hstat2"], { opacity: 0 }, 0);
+      tl.fromTo(P + "head", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+      tl.fromTo(P + "me", { opacity: 0, scale: 0.9, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.05);
+      tl.fromTo(P + "them", { opacity: 0, scale: 0.9, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 0.95);
+      const chars = document.querySelectorAll(P + "typed .f03-chat-ch");
+      tl.set(chars, { opacity: 0 }, 0);
+      tl.set(P + "ts2", { opacity: 0 }, 0);
+      chars.forEach(function (c, i) { tl.set(c, { opacity: 1 }, 1.0 + i * 0.062); });
+      tl.to(P + "ts2", { opacity: 0.6, duration: 0.2 }, 2.5);
+      tl.fromTo(P + "dots", { opacity: 0, scale: 0.9, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)" }, 2.6);
+      tl.set(P + "hstat", { opacity: 0 }, 2.6);
+      tl.set(P + "hstat2", { opacity: 1 }, 2.6);
+      for (let k = 0; k < 7; k++) {
+        const t = 2.75 + k * 0.32;
+        tl.fromTo(P + "d" + (k % 3), { opacity: 0.35 }, { opacity: 1, duration: 0.12 }, t);
+        tl.to(P + "d" + (k % 3), { opacity: 0.35, duration: 0.2 }, t + 0.18);
+      }
+      tl.set(P + "t1", { opacity: 0 }, 3.2); tl.set(P + "t2", { opacity: 1 }, 3.2);
+      tl.set(P + "t2", { opacity: 0 }, 3.55); tl.set(P + "t3", { opacity: 1 }, 3.55);
+      tl.fromTo(P + "clock", { y: -10 }, { y: 0, duration: 0.2, immediateRender: false }, 3.2);
+      tl.fromTo(P + "clock", { y: -10 }, { y: 0, duration: 0.2, immediateRender: false }, 3.55);
+      tl.fromTo(P + "wait", { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.8);
+      tl.fromTo(P + "since", { opacity: 0 }, { opacity: 0.7, duration: 0.4 }, 4.2);
+
+      window.__timelines["03-chat"] = tl;
+    })();
+  </script>
+</template>

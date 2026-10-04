@@ -1,0 +1,11 @@
+{
+  "bgm": {
+    "path": "assets/audio/mix.wav",
+    "volume": 1,
+    "duration_s": 30,
+    "note": "full soundtrack baked by mix.py (music enters at 12s, sfx included)"
+  },
+  "bgm_pending": false,
+  "voices": [],
+  "sfx": []
+}

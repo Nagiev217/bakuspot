@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EBEDF2;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#3D4EDB;text-decoration:none}a:hover{color:#2C3ABF}
+*{box-sizing:border-box}
+::-webkit-scrollbar{width:0;height:0}
+@keyframes scFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:16px;padding:34px 20px 46px">
+
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font:600 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6">Главный экран</span>
+    <div style="display:flex;gap:4px;padding:4px;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(11,17,32,.08)">
+      <button onClick="{{ pickA }}" style="{{ tabAStyle }}">Каталог</button>
+      <button onClick="{{ pickB }}" style="{{ tabBStyle }}">Редакция</button>
+    </div>
+  </div>
+
+  <div style="width:390px;height:844px;background:#fff;border-radius:36px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(11,17,32,.28),0 0 0 1px rgba(11,17,32,.06)">
+
+    <div style="flex:1;overflow-y:auto;overflow-x:hidden">
+
+      <sc-if value="{{ isHomeA }}" hint-placeholder-val="{{ true }}">
+        <div style="animation:scFade .35s ease both">
+          <div style="padding:56px 22px 18px;background:#fff">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+              <div>
+                <div style="font:600 12px/1.2 Manrope,sans-serif;color:#8A93A6;letter-spacing:.02em">Баку, Насими</div>
+                <div style="font:800 26px/1.25 Manrope,sans-serif;color:#0B1120;letter-spacing:-.03em;margin-top:6px">Салоны рядом<br>с вами</div>
+              </div>
+              <div style="width:44px;height:44px;border-radius:16px;background:#F2F3F8;flex:none"></div>
+            </div>
+            <div style="margin-top:18px;display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;background:#F4F5F9;border-radius:16px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A93A6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+              <span style="font:500 14px/1 Manrope,sans-serif;color:#8A93A6">Услуга, салон или мастер</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;padding:6px 22px 20px;overflow-x:auto">
+            <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.open }}" style="flex:none;width:74px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px">
+                <span style="width:62px;height:62px;border-radius:22px;background:#F4F5F9;display:flex;align-items:center;justify-content:center">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3D4EDB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.d }}"></path></svg>
+                </span>
+                <span style="font:600 11.5px/1.2 Manrope,sans-serif;color:#3A4256">{{ c.name }}</span>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 12px">
+            <span style="font:700 17px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">Бренды салонов</span>
+            <button onClick="{{ openList }}" style="background:none;border:0;padding:0;cursor:pointer;font:600 12.5px/1 Manrope,sans-serif;color:#3D4EDB">Все</button>
+          </div>
+          <div style="display:flex;gap:14px;padding:0 22px 26px;overflow-x:auto">
+            <sc-for list="{{ brands }}" as="b" hint-placeholder-count="3">
+              <button onClick="{{ b.open }}" style="flex:none;width:238px;background:none;border:0;padding:0;cursor:pointer;text-align:left">
+                <div style="height:150px;border-radius:22px;background:#E7E9F2;position:relative;overflow:hidden">
+                  <div style="position:absolute;inset:0;background:{{ b.tint }}"></div>
+                  <div style="position:absolute;left:12px;top:12px;height:26px;padding:0 10px;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.92);border-radius:9px;font:700 11.5px/1 Manrope,sans-serif;color:#0B1120">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="#F5A623"><path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.8 6.4 20l1.5-6.2L3 9.6l6.4-.5L12 3z"></path></svg>{{ b.rating }}
+                  </div>
+                  <span style="position:absolute;right:12px;bottom:10px;font:600 10px/1 Manrope,sans-serif;color:rgba(11,17,32,.32);letter-spacing:.08em">ФОТО</span>
+                </div>
+                <div style="padding:11px 2px 0">
+                  <div style="font:700 15px/1.3 Manrope,sans-serif;color:#0B1120;letter-spacing:-.01em">{{ b.name }}</div>
+                  <div style="font:500 12.5px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ b.meta }}</div>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 12px">
+            <span style="font:700 17px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">Свободно сегодня</span>
+            <span style="font:600 12.5px/1 Manrope,sans-serif;color:#8A93A6">{{ todayLabel }}</span>
+          </div>
+          <div style="padding:0 22px 30px;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ todayList }}" as="t" hint-placeholder-count="3">
+              <button onClick="{{ t.open }}" style="display:flex;gap:12px;align-items:center;width:100%;padding:10px;background:#fff;border:1px solid rgba(11,17,32,.07);border-radius:20px;cursor:pointer;text-align:left">
+                <span style="width:58px;height:58px;border-radius:16px;flex:none;background:{{ t.tint }}"></span>
+                <span style="flex:1;min-width:0">
+                  <span style="display:block;font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ t.name }}</span>
+                  <span style="display:block;font:500 12px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:2px">{{ t.sub }}</span>
+                  <span style="display:flex;gap:6px;margin-top:8px">
+                    <sc-for list="{{ t.slots }}" as="s" hint-placeholder-count="3">
+                      <span style="font:700 11.5px/1 Manrope,sans-serif;color:#3D4EDB;background:#EEF0FF;border-radius:8px;padding:6px 9px">{{ s }}</span>
+                    </sc-for>
+                  </span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isHomeB }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .35s ease both">
+          <div style="padding:54px 22px 16px;display:flex;align-items:center;justify-content:space-between">
+            <div style="font:800 20px/1 Manrope,sans-serif;color:#0B1120;letter-spacing:-.03em">Salonn</div>
+            <div style="display:flex;gap:8px">
+              <span style="width:38px;height:38px;border-radius:13px;background:#F4F5F9;display:flex;align-items:center;justify-content:center">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3A4256" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+              </span>
+              <span style="width:38px;height:38px;border-radius:13px;background:#F4F5F9"></span>
+            </div>
+          </div>
+
+          <div style="padding:6px 22px 22px">
+            <button onClick="{{ openFeatured }}" style="width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left">
+              <div style="height:330px;border-radius:28px;background:#DDE1EE;position:relative;overflow:hidden">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,17,32,.05) 40%,rgba(11,17,32,.78) 100%)"></div>
+                <span style="position:absolute;left:18px;top:18px;height:28px;padding:0 11px;display:flex;align-items:center;background:rgba(255,255,255,.94);border-radius:10px;font:700 11px/1 Manrope,sans-serif;color:#3D4EDB;letter-spacing:.1em">ВЫБОР РЕДАКЦИИ</span>
+                <span style="position:absolute;right:16px;top:22px;font:600 10px/1 Manrope,sans-serif;color:rgba(11,17,32,.3);letter-spacing:.08em">ФОТО</span>
+                <div style="position:absolute;left:18px;right:18px;bottom:18px">
+                  <div style="font:800 24px/1.2 Manrope,sans-serif;color:#fff;letter-spacing:-.03em">Atelier Nizami</div>
+                  <div style="font:500 13px/1.4 Manrope,sans-serif;color:rgba(255,255,255,.82);margin-top:5px">Barber &amp; Beauty · Ичеришехер · 1.2 км</div>
+                  <div style="display:flex;gap:7px;margin-top:12px">
+                    <span style="font:700 11.5px/1 Manrope,sans-serif;color:#0B1120;background:#fff;border-radius:9px;padding:8px 11px">17:30</span>
+                    <span style="font:700 11.5px/1 Manrope,sans-serif;color:#0B1120;background:#fff;border-radius:9px;padding:8px 11px">18:15</span>
+                    <span style="font:700 11.5px/1 Manrope,sans-serif;color:#fff;background:rgba(255,255,255,.2);border-radius:9px;padding:8px 11px">+6 слотов</span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div style="padding:0 22px 10px;font:700 17px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">Категории</div>
+          <div style="padding:0 22px 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+              <button onClick="{{ c.open }}" style="height:96px;border:1px solid rgba(11,17,32,.07);border-radius:22px;background:#fff;cursor:pointer;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D4EDB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.d }}"></path></svg>
+                <span style="text-align:left">
+                  <span style="display:block;font:700 14.5px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.01em">{{ c.name }}</span>
+                  <span style="display:block;font:500 11.5px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ c.count }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 22px 12px">
+            <span style="font:700 17px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">Свободно сегодня</span>
+            <button onClick="{{ openList }}" style="background:none;border:0;padding:0;cursor:pointer;font:600 12.5px/1 Manrope,sans-serif;color:#3D4EDB">Все</button>
+          </div>
+          <div style="padding:0 22px 30px;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ todayList }}" as="t" hint-placeholder-count="3">
+              <button onClick="{{ t.open }}" style="display:flex;gap:12px;align-items:center;width:100%;padding:10px;background:#F7F8FB;border:0;border-radius:20px;cursor:pointer;text-align:left">
+                <span style="width:58px;height:58px;border-radius:16px;flex:none;background:{{ t.tint }}"></span>
+                <span style="flex:1;min-width:0">
+                  <span style="display:block;font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ t.name }}</span>
+                  <span style="display:block;font:500 12px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:2px">{{ t.sub }}</span>
+                </span>
+                <span style="font:700 11.5px/1 Manrope,sans-serif;color:#3D4EDB;background:#EEF0FF;border-radius:9px;padding:8px 10px;flex:none">{{ t.first }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .3s ease both">
+          <div style="position:sticky;top:0;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);padding:52px 22px 12px;border-bottom:1px solid rgba(11,17,32,.06)">
+            <div style="display:flex;align-items:center;gap:12px">
+              <button onClick="{{ goBack }}" style="width:38px;height:38px;flex:none;border-radius:13px;border:0;background:#F4F5F9;cursor:pointer;display:flex;align-items:center;justify-content:center">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+              </button>
+              <div style="flex:1;min-width:0">
+                <div style="font:700 17px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">{{ listTitle }}</div>
+                <div style="font:500 12px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:2px">{{ listCount }}</div>
+              </div>
+              <button onClick="{{ toggleMap }}" style="height:38px;padding:0 13px;border-radius:13px;border:0;background:#0B1120;color:#fff;cursor:pointer;font:700 12px/1 Manrope,sans-serif">{{ mapBtn }}</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px">
+              <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+                <button onClick="{{ f.toggle }}" style="{{ f.style }}">{{ f.name }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{ mapMode }}" hint-placeholder-val="{{ false }}">
+            <div style="height:300px;margin:14px 22px 6px;border-radius:24px;background:#E9ECF4;position:relative;overflow:hidden">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(11,17,32,.05) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,rgba(11,17,32,.05) 0 1px,transparent 1px 46px)"></div>
+              <div style="position:absolute;left:74px;top:96px;padding:7px 11px;border-radius:11px;background:#3D4EDB;color:#fff;font:700 11.5px/1 Manrope,sans-serif;box-shadow:0 6px 14px rgba(61,78,219,.35)">45 ₼</div>
+              <div style="position:absolute;left:196px;top:64px;padding:7px 11px;border-radius:11px;background:#fff;color:#0B1120;font:700 11.5px/1 Manrope,sans-serif;box-shadow:0 4px 12px rgba(11,17,32,.16)">70 ₼</div>
+              <div style="position:absolute;left:140px;top:186px;padding:7px 11px;border-radius:11px;background:#fff;color:#0B1120;font:700 11.5px/1 Manrope,sans-serif;box-shadow:0 4px 12px rgba(11,17,32,.16)">120 ₼</div>
+              <span style="position:absolute;right:14px;bottom:12px;font:600 10px/1 Manrope,sans-serif;color:rgba(11,17,32,.34);letter-spacing:.08em">КАРТА</span>
+            </div>
+          </sc-if>
+
+          <div style="padding:14px 22px 30px;display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ salons }}" as="s" hint-placeholder-count="4">
+              <button onClick="{{ s.open }}" style="width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left">
+                <div style="height:168px;border-radius:24px;background:#E7E9F2;position:relative;overflow:hidden">
+                  <div style="position:absolute;inset:0;background:{{ s.tint }}"></div>
+                  <div style="position:absolute;left:12px;top:12px;height:27px;padding:0 10px;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);border-radius:9px;font:700 11.5px/1 Manrope,sans-serif;color:#0B1120">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="#F5A623"><path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.8 6.4 20l1.5-6.2L3 9.6l6.4-.5L12 3z"></path></svg>{{ s.rating }} · {{ s.reviews }}
+                  </div>
+                  <div style="position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B1120" stroke-width="1.8"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"></path></svg>
+                  </div>
+                  <span style="position:absolute;right:12px;bottom:10px;font:600 10px/1 Manrope,sans-serif;color:rgba(11,17,32,.3);letter-spacing:.08em">ФОТО</span>
+                </div>
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px 2px 0">
+                  <div style="min-width:0">
+                    <div style="font:700 15.5px/1.3 Manrope,sans-serif;color:#0B1120;letter-spacing:-.01em">{{ s.name }}</div>
+                    <div style="font:500 12.5px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ s.meta }}</div>
+                  </div>
+                  <div style="font:700 13px/1.3 Manrope,sans-serif;color:#0B1120;white-space:nowrap">от {{ s.price }} ₼</div>
+                </div>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isSalon }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .3s ease both;padding-bottom:104px">
+          <div style="height:300px;background:#DDE1EE;position:relative">
+            <div style="position:absolute;inset:0;background:{{ salonTint }}"></div>
+            <button onClick="{{ goBack }}" style="position:absolute;left:20px;top:52px;width:38px;height:38px;border-radius:13px;border:0;background:rgba(255,255,255,.94);cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>
+            <span style="position:absolute;right:20px;bottom:16px;font:600 10px/1 Manrope,sans-serif;color:rgba(11,17,32,.32);letter-spacing:.08em">ГАЛЕРЕЯ · 12 ФОТО</span>
+          </div>
+
+          <div style="margin-top:-26px;background:#fff;border-radius:28px 28px 0 0;padding:22px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+              <div style="min-width:0">
+                <div style="font:800 22px/1.25 Manrope,sans-serif;color:#0B1120;letter-spacing:-.03em">{{ salonName }}</div>
+                <div style="font:500 13px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:5px">{{ salonMeta }}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;height:30px;padding:0 11px;background:#F4F5F9;border-radius:10px;font:700 12.5px/1 Manrope,sans-serif;color:#0B1120;flex:none">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#F5A623"><path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.8 6.4 20l1.5-6.2L3 9.6l6.4-.5L12 3z"></path></svg>{{ salonRating }}
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:16px">
+              <span style="font:600 12px/1 Manrope,sans-serif;color:#3A4256;background:#F4F5F9;border-radius:10px;padding:9px 12px">Открыто до 21:00</span>
+              <span style="font:600 12px/1 Manrope,sans-serif;color:#3A4256;background:#F4F5F9;border-radius:10px;padding:9px 12px">Оплата на месте</span>
+            </div>
+
+            <div style="font:700 16px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em;margin:26px 0 12px">Услуги</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ services }}" as="v" hint-placeholder-count="4">
+                <button onClick="{{ v.book }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:#fff;border:1px solid rgba(11,17,32,.08);border-radius:18px;cursor:pointer;text-align:left">
+                  <span style="flex:1;min-width:0">
+                    <span style="display:block;font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ v.name }}</span>
+                    <span style="display:block;font:500 12px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ v.dur }}</span>
+                  </span>
+                  <span style="font:700 14px/1 Manrope,sans-serif;color:#0B1120;flex:none">{{ v.price }} ₼</span>
+                </button>
+              </sc-for>
+            </div>
+
+            <div style="font:700 16px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em;margin:26px 0 12px">Мастера</div>
+            <div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:4px">
+              <sc-for list="{{ masters }}" as="m" hint-placeholder-count="4">
+                <button onClick="{{ m.open }}" style="flex:none;width:92px;text-align:center;padding:0;border:0;background:none;cursor:pointer">
+                  <div style="width:92px;height:92px;border-radius:26px;background:{{ m.tint }}"></div>
+                  <div style="font:700 13px/1.3 Manrope,sans-serif;color:#0B1120;margin-top:9px">{{ m.name }}</div>
+                  <div style="font:500 11.5px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:2px">{{ m.role }}</div>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 22px 26px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(11,17,32,.07)">
+            <button onClick="{{ startBooking }}" style="width:100%;height:54px;border:0;border-radius:18px;background:#3D4EDB;color:#fff;font:700 15px/1 Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(61,78,219,.7)">Записаться</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isMaster }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .3s ease both;padding-bottom:104px">
+          <div style="height:400px;position:relative;background:{{ mTint }}">
+            <button onClick="{{ goBack }}" style="position:absolute;left:20px;top:52px;width:38px;height:38px;border-radius:13px;border:0;background:rgba(255,255,255,.94);cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>
+            <span style="position:absolute;left:0;right:0;top:46%;text-align:center;font:600 10px/1 Manrope,sans-serif;color:rgba(11,17,32,.32);letter-spacing:.08em">ФОТО МАСТЕРА</span>
+          </div>
+
+          <div style="margin-top:-26px;position:relative;background:#fff;border-radius:28px 28px 0 0;padding:22px">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+              <div style="min-width:0">
+                <div style="font:800 24px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.03em">{{ mName }}</div>
+                <div style="font:500 13px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:5px">{{ mRole }} · {{ salonName }}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;height:30px;padding:0 11px;background:#F4F5F9;border-radius:10px;font:700 12.5px/1 Manrope,sans-serif;color:#0B1120;flex:none">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#F5A623"><path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.8 6.4 20l1.5-6.2L3 9.6l6.4-.5L12 3z"></path></svg>{{ mRating }}
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+              <span style="font:600 12px/1 Manrope,sans-serif;color:#3A4256;background:#F4F5F9;border-radius:10px;padding:9px 12px">Опыт {{ mExp }}</span>
+              <span style="font:600 12px/1 Manrope,sans-serif;color:#3A4256;background:#F4F5F9;border-radius:10px;padding:9px 12px">{{ mReviews }} отзывов</span>
+            </div>
+
+            <div style="font:700 16px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em;margin:26px 0 10px">О себе</div>
+            <div style="font:500 14px/1.6 Manrope,sans-serif;color:#3A4256;text-wrap:pretty">{{ mAbout }}</div>
+
+            <div style="font:700 16px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em;margin:26px 0 12px">Услуги</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ mServices }}" as="v" hint-placeholder-count="3">
+                <button onClick="{{ v.book }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:#fff;border:1px solid rgba(11,17,32,.08);border-radius:18px;cursor:pointer;text-align:left">
+                  <span style="flex:1;min-width:0">
+                    <span style="display:block;font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ v.name }}</span>
+                    <span style="display:block;font:500 12px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ v.dur }}</span>
+                  </span>
+                  <span style="font:700 14px/1 Manrope,sans-serif;color:#0B1120;flex:none">{{ v.price }} ₼</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 22px 26px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(11,17,32,.07)">
+            <button onClick="{{ bookMaster }}" style="width:100%;height:54px;border:0;border-radius:18px;background:#3D4EDB;color:#fff;font:700 15px/1 Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(61,78,219,.7)">Записаться к мастеру</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBooking }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .3s ease both;padding-bottom:110px">
+          <div style="position:sticky;top:0;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:52px 22px 14px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <button onClick="{{ stepBack }}" style="width:38px;height:38px;flex:none;border-radius:13px;border:0;background:#F4F5F9;cursor:pointer;display:flex;align-items:center;justify-content:center">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+              </button>
+              <div style="flex:1">
+                <div style="font:700 16px/1.2 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">{{ stepTitle }}</div>
+                <div style="font:500 12px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:2px">Шаг {{ step }} из 4 · {{ salonName }}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;margin-top:14px">
+              <sc-for list="{{ stepBars }}" as="b" hint-placeholder-count="4">
+                <span style="flex:1;height:3px;border-radius:2px;background:{{ b.bg }}"></span>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="padding:8px 22px 0">
+            <sc-if value="{{ step1 }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <sc-for list="{{ services }}" as="v" hint-placeholder-count="4">
+                  <button onClick="{{ v.pick }}" style="{{ v.rowStyle }}">
+                    <span style="flex:1;min-width:0;text-align:left">
+                      <span style="display:block;font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ v.name }}</span>
+                      <span style="display:block;font:500 12px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ v.dur }}</span>
+                    </span>
+                    <span style="font:700 14px/1 Manrope,sans-serif;color:#0B1120;flex:none">{{ v.price }} ₼</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <sc-for list="{{ masters }}" as="m" hint-placeholder-count="4">
+                  <button onClick="{{ m.pick }}" style="{{ m.rowStyle }}">
+                    <span style="width:52px;height:52px;border-radius:17px;flex:none;background:{{ m.tint }}"></span>
+                    <span style="flex:1;min-width:0;text-align:left">
+                      <span style="display:block;font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ m.name }}</span>
+                      <span style="display:block;font:500 12px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ m.role }} · {{ m.exp }}</span>
+                    </span>
+                    <span style="display:flex;align-items:center;gap:4px;font:700 12.5px/1 Manrope,sans-serif;color:#0B1120;flex:none">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="#F5A623"><path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.8 6.4 20l1.5-6.2L3 9.6l6.4-.5L12 3z"></path></svg>{{ m.rating }}
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+              <div>
+                <div style="font:600 12.5px/1 Manrope,sans-serif;color:#8A93A6;margin:4px 0 12px">Сентябрь 2026</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px">
+                  <sc-for list="{{ dates }}" as="d" hint-placeholder-count="8">
+                    <button onClick="{{ d.pick }}" style="{{ d.style }}">
+                      <span style="display:block;font:600 11px/1 Manrope,sans-serif;opacity:.6">{{ d.dow }}</span>
+                      <span style="display:block;font:800 18px/1 Manrope,sans-serif;margin-top:7px;letter-spacing:-.02em">{{ d.num }}</span>
+                      <span style="display:block;font:600 10px/1 Manrope,sans-serif;margin-top:7px;opacity:.6">{{ d.free }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ step4 }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:22px">
+                <sc-for list="{{ timeGroups }}" as="g" hint-placeholder-count="2">
+                  <div>
+                    <div style="font:600 12.5px/1 Manrope,sans-serif;color:#8A93A6;margin-bottom:11px">{{ g.label }}</div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px">
+                      <sc-for list="{{ g.slots }}" as="s" hint-placeholder-count="8">
+                        <button onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.t }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 22px 26px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(11,17,32,.07)">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span style="font:500 12.5px/1.3 Manrope,sans-serif;color:#8A93A6">{{ summaryLine }}</span>
+              <span style="font:800 15px/1 Manrope,sans-serif;color:#0B1120">{{ summaryPrice }}</span>
+            </div>
+            <button onClick="{{ stepNext }}" style="{{ ctaStyle }}">{{ ctaLabel }}</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .35s ease both;min-height:844px;display:flex;flex-direction:column;padding:88px 22px 30px">
+          <div style="width:66px;height:66px;border-radius:24px;background:#EEF0FF;display:flex;align-items:center;justify-content:center">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3D4EDB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </div>
+          <div style="font:800 27px/1.25 Manrope,sans-serif;color:#0B1120;letter-spacing:-.03em;margin-top:22px">Вы записаны</div>
+          <div style="font:500 14px/1.5 Manrope,sans-serif;color:#8A93A6;margin-top:8px">Мы напомним за 2 часа до визита. Оплата на месте.</div>
+
+          <div style="margin-top:26px;border:1px solid rgba(11,17,32,.08);border-radius:24px;overflow:hidden">
+            <div style="display:flex;gap:13px;align-items:center;padding:16px">
+              <span style="width:56px;height:56px;border-radius:18px;flex:none;background:{{ salonTint }}"></span>
+              <span>
+                <span style="display:block;font:700 15px/1.3 Manrope,sans-serif;color:#0B1120">{{ salonName }}</span>
+                <span style="display:block;font:500 12.5px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ salonMeta }}</span>
+              </span>
+            </div>
+            <div style="height:1px;background:rgba(11,17,32,.07)"></div>
+            <sc-for list="{{ receipt }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:13px 16px">
+                <span style="font:500 13px/1.3 Manrope,sans-serif;color:#8A93A6">{{ r.k }}</span>
+                <span style="font:700 13px/1.3 Manrope,sans-serif;color:#0B1120;text-align:right">{{ r.v }}</span>
+              </div>
+            </sc-for>
+            <div style="height:1px;background:rgba(11,17,32,.07)"></div>
+            <div style="display:flex;justify-content:space-between;padding:15px 16px;background:#F7F8FB">
+              <span style="font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">Итого</span>
+              <span style="font:800 16px/1.3 Manrope,sans-serif;color:#0B1120">{{ summaryPrice }}</span>
+            </div>
+          </div>
+
+          <div style="flex:1"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button onClick="{{ goHome }}" style="width:100%;height:54px;border:0;border-radius:18px;background:#3D4EDB;color:#fff;font:700 15px/1 Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(61,78,219,.7)">Готово</button>
+            <button onClick="{{ goHome }}" style="width:100%;height:52px;border:1px solid rgba(11,17,32,.12);border-radius:18px;background:#fff;color:#0B1120;font:700 14px/1 Manrope,sans-serif;cursor:pointer">Добавить в календарь</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isBookings }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .3s ease both">
+          <div style="position:sticky;top:0;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:56px 22px 12px">
+            <div style="font:800 26px/1.25 Manrope,sans-serif;color:#0B1120;letter-spacing:-.03em">Мои записи</div>
+            <div style="display:flex;gap:4px;margin-top:16px;padding:4px;background:#F4F5F9;border-radius:14px">
+              <button onClick="{{ tabUpcoming }}" style="{{ tabUpStyle }}">Предстоящие</button>
+              <button onClick="{{ tabPast }}" style="{{ tabPastStyle }}">История</button>
+            </div>
+          </div>
+
+          <sc-if value="{{ upcomingMode }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:14px 22px 30px;display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ upcoming }}" as="b" hint-placeholder-count="2">
+                <div style="border:1px solid rgba(11,17,32,.08);border-radius:24px;overflow:hidden">
+                  <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#F5F6FF">
+                    <span style="width:7px;height:7px;border-radius:50%;background:#3D4EDB"></span>
+                    <span style="font:700 12.5px/1 Manrope,sans-serif;color:#3D4EDB">{{ b.when }}</span>
+                    <span style="flex:1"></span>
+                    <span style="font:600 11.5px/1 Manrope,sans-serif;color:#8A93A6">{{ b.status }}</span>
+                  </div>
+                  <div style="display:flex;gap:13px;align-items:center;padding:16px">
+                    <span style="width:58px;height:58px;border-radius:18px;flex:none;background:{{ b.tint }}"></span>
+                    <span style="flex:1;min-width:0">
+                      <span style="display:block;font:700 15px/1.3 Manrope,sans-serif;color:#0B1120">{{ b.salon }}</span>
+                      <span style="display:block;font:500 12.5px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:3px">{{ b.service }}</span>
+                      <span style="display:block;font:500 12.5px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:2px">{{ b.master }} · {{ b.address }}</span>
+                    </span>
+                    <span style="font:700 14px/1 Manrope,sans-serif;color:#0B1120;flex:none">{{ b.price }} ₼</span>
+                  </div>
+                  <div style="display:flex;gap:8px;padding:0 16px 16px">
+                    <button onClick="{{ b.open }}" style="flex:1;height:44px;border-radius:14px;border:1px solid rgba(11,17,32,.12);background:#fff;color:#0B1120;font:700 13px/1 Manrope,sans-serif;cursor:pointer">Перенести</button>
+                    <button onClick="{{ b.open }}" style="flex:1;height:44px;border-radius:14px;border:0;background:#0B1120;color:#fff;font:700 13px/1 Manrope,sans-serif;cursor:pointer">Маршрут</button>
+                  </div>
+                </div>
+              </sc-for>
+              <div style="margin-top:2px;padding:18px;border-radius:22px;background:#F7F8FB;display:flex;align-items:center;gap:13px">
+                <span style="font:500 12.5px/1.5 Manrope,sans-serif;color:#8A93A6;flex:1">Отмена бесплатна не позднее чем за 4 часа до визита.</span>
+                <button onClick="{{ openList }}" style="height:40px;padding:0 14px;border-radius:13px;border:0;background:#fff;color:#3D4EDB;font:700 12.5px/1 Manrope,sans-serif;cursor:pointer;flex:none">Найти ещё</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ pastMode }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:14px 22px 30px;display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ past }}" as="b" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid rgba(11,17,32,.07);border-radius:20px">
+                  <span style="width:54px;height:54px;border-radius:17px;flex:none;background:{{ b.tint }};opacity:.75"></span>
+                  <span style="flex:1;min-width:0">
+                    <span style="display:block;font:700 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ b.salon }}</span>
+                    <span style="display:block;font:500 12px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:2px">{{ b.service }} · {{ b.when }}</span>
+                    <span style="display:flex;align-items:center;gap:4px;margin-top:6px;font:700 11.5px/1 Manrope,sans-serif;color:#0B1120">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="#F5A623"><path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.8 6.4 20l1.5-6.2L3 9.6l6.4-.5L12 3z"></path></svg>{{ b.rated }}
+                    </span>
+                  </span>
+                  <button onClick="{{ b.open }}" style="height:38px;padding:0 13px;border-radius:13px;border:1px solid rgba(11,17,32,.12);background:#fff;color:#0B1120;font:700 12.5px/1 Manrope,sans-serif;cursor:pointer;flex:none">Повторить</button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .3s ease both;padding-bottom:30px">
+          <div style="padding:56px 22px 4px">
+            <div style="font:800 26px/1.25 Manrope,sans-serif;color:#0B1120;letter-spacing:-.03em">Профиль</div>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:20px">
+              <div style="width:72px;height:72px;border-radius:26px;flex:none;background:linear-gradient(150deg,#E3E7F5,#CFD6EA);display:flex;align-items:center;justify-content:center;font:800 24px/1 Manrope,sans-serif;color:#5B6478;letter-spacing:-.02em">ЛМ</div>
+              <div style="flex:1;min-width:0">
+                <div style="font:700 18px/1.3 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">Лейла Мамедова</div>
+                <div style="font:500 13px/1.4 Manrope,sans-serif;color:#8A93A6;margin-top:3px">+994 50 123 45 67</div>
+              </div>
+              <button style="height:38px;padding:0 14px;border-radius:13px;border:1px solid rgba(11,17,32,.12);background:#fff;color:#0B1120;font:700 12.5px/1 Manrope,sans-serif;cursor:pointer;flex:none">Изменить</button>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:20px">
+              <sc-for list="{{ profileStats }}" as="p" hint-placeholder-count="3">
+                <div style="flex:1;padding:14px 12px;border-radius:20px;background:#F7F8FB">
+                  <div style="font:800 20px/1 Manrope,sans-serif;color:#0B1120;letter-spacing:-.02em">{{ p.v }}</div>
+                  <div style="font:500 11.5px/1.3 Manrope,sans-serif;color:#8A93A6;margin-top:6px">{{ p.k }}</div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="margin-top:22px;padding:16px;border-radius:22px;background:#0B1120;display:flex;align-items:center;gap:13px">
+              <div style="flex:1">
+                <div style="font:700 14px/1.3 Manrope,sans-serif;color:#fff">Salonn Plus</div>
+                <div style="font:500 12px/1.4 Manrope,sans-serif;color:rgba(255,255,255,.6);margin-top:4px">Приоритетные слоты и −10% в 40 салонах</div>
+              </div>
+              <button style="height:40px;padding:0 14px;border-radius:13px;border:0;background:#3D4EDB;color:#fff;font:700 12.5px/1 Manrope,sans-serif;cursor:pointer;flex:none">Подробнее</button>
+            </div>
+          </div>
+
+          <div style="padding:22px 22px 0">
+            <sc-for list="{{ profileGroups }}" as="g" hint-placeholder-count="2">
+              <div style="margin-bottom:22px">
+                <div style="font:600 11px/1 Manrope,sans-serif;color:#8A93A6;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px">{{ g.title }}</div>
+                <div style="border:1px solid rgba(11,17,32,.08);border-radius:22px;overflow:hidden">
+                  <sc-for list="{{ g.items }}" as="i" hint-placeholder-count="3">
+                    <button onClick="{{ i.go }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;background:#fff;border:0;border-bottom:1px solid rgba(11,17,32,.06);cursor:pointer;text-align:left">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3D4EDB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{{ i.d }}"></path></svg>
+                      <span style="flex:1;font:600 14px/1.3 Manrope,sans-serif;color:#0B1120">{{ i.name }}</span>
+                      <span style="font:500 12.5px/1.3 Manrope,sans-serif;color:#8A93A6">{{ i.hint }}</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C3C8D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+            <button style="width:100%;height:50px;border-radius:18px;border:1px solid rgba(11,17,32,.1);background:#fff;color:#D0412F;font:700 14px/1 Manrope,sans-serif;cursor:pointer">Выйти</button>
+            <div style="text-align:center;font:500 11.5px/1 Manrope,sans-serif;color:#B6BCC8;margin-top:14px">Версия 1.0 · Баку</div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isStub }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:scFade .3s ease both;min-height:740px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center">
+          <div style="width:62px;height:62px;border-radius:22px;background:#F4F5F9"></div>
+          <div style="font:700 17px/1.3 Manrope,sans-serif;color:#0B1120;margin-top:18px">{{ stubTitle }}</div>
+          <div style="font:500 13px/1.5 Manrope,sans-serif;color:#8A93A6;margin-top:7px;max-width:230px">Экран в следующей итерации — сейчас в макетах Home, список салонов и booking flow.</div>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px 24px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(11,17,32,.07)">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+          <button onClick="{{ n.go }}" style="flex:1;background:none;border:0;padding:6px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="{{ n.color }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+            <span style="font:600 10px/1 Manrope,sans-serif;color:{{ n.color }}">{{ n.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:470,&quot;height&quot;:980},&quot;homeVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;A&quot;,&quot;B&quot;],&quot;default&quot;:&quot;A&quot;,&quot;tsType&quot;:&quot;'A'|'B'&quot;}}">
+const INDIGO = '#3D4EDB', INK = '#0B1120', MUTED = '#8A93A6';
+const TINTS = [
+  'linear-gradient(150deg,#E3E7F5,#CFD6EA)',
+  'linear-gradient(150deg,#E8E6F0,#D5D2E6)',
+  'linear-gradient(150deg,#E2E9F0,#CBD6E2)',
+  'linear-gradient(150deg,#EDE9E6,#DCD5CF)',
+  'linear-gradient(150deg,#E6ECEA,#CFDAD6)',
+  'linear-gradient(150deg,#EAE7EE,#D6D1DF)'
+];
+
+const CATS = [
+  { name: 'Tattoo', count: '38 студий', d: 'M4 20l3-1 9.5-9.5-2-2L5 17l-1 3zM15.5 5.5L18 3l3 3-2.5 2.5' },
+  { name: 'Barber', count: '124 салона', d: 'M6 4l12 14M18 4L6 18M7.5 20a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM16.5 20a2.5 2.5 0 100-5 2.5 2.5 0 000 5z' },
+  { name: 'Beauty', count: '96 салонов', d: 'M12 3l2.2 5.3L19.5 10l-5.3 2.2L12 17.5l-2.2-5.3L4.5 10l5.3-1.7L12 3z' },
+  { name: 'Nails', count: '81 студия', d: 'M8.5 21h7M9 4.5a3 3 0 016 0V14a3 3 0 01-6 0V4.5z' },
+  { name: 'Lashes', count: '52 студии', d: 'M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12M12 15.2a2.8 2.8 0 100-5.6 2.8 2.8 0 000 5.6M5 16.5l-1.3 2.2M12 17.5V20M19 16.5l1.3 2.2' },
+  { name: 'Massage', count: '45 мест', d: 'M3.5 15.5c3-4 6-4 8.5-1s5.5 3 8.5-1M7 9.2a2.2 2.2 0 104.4 0 2.2 2.2 0 00-4.4 0' }
+];
+
+const SALONS = [
+  { name: 'Atelier Nizami', meta: 'Barber & Beauty · Ичеришехер · 1.2 км', rating: '4.9', reviews: '412', price: 45 },
+  { name: 'Studio Mar', meta: 'Nails & Lashes · Насими · 2.4 км', rating: '4.8', reviews: '286', price: 30 },
+  { name: 'Kaspi Ink', meta: 'Tattoo · Сахиль · 3.1 км', rating: '5.0', reviews: '147', price: 120 },
+  { name: 'Beau Quartier', meta: 'Beauty · Ясамал · 4.0 км', rating: '4.7', reviews: '531', price: 38 },
+  { name: 'Nardaran Spa', meta: 'Massage · Наримановский · 5.6 км', rating: '4.8', reviews: '203', price: 70 }
+];
+
+const SERVICES = [
+  { name: 'Мужская стрижка', dur: '45 мин', price: 45 },
+  { name: 'Стрижка + борода', dur: '1 ч 10 мин', price: 65 },
+  { name: 'Королевское бритьё', dur: '50 мин', price: 55 },
+  { name: 'Детская стрижка', dur: '30 мин', price: 30 }
+];
+
+const MASTERS = [
+  { name: 'Тогрул', role: 'Barber', exp: '8 лет', rating: '4.9', reviews: 184, sv: [0, 1, 2], about: 'Классические и современные мужские стрижки, работа с бородой и горячее бритьё опасной бритвой. Учился в Стамбуле, в Atelier Nizami с открытия.' },
+  { name: 'Айсель', role: 'Stylist', exp: '6 лет', rating: '5.0', reviews: 126, sv: [0, 3], about: 'Стрижки любой сложности и укладки. Подбираю форму под тип волос и лицо, всегда объясняю, как сохранить результат дома.' },
+  { name: 'Камран', role: 'Barber', exp: '4 года', rating: '4.8', reviews: 72, sv: [0, 1, 3], about: 'Фейды, текстурные стрижки и оформление бороды. Спокойно работаю с детьми.' },
+  { name: 'Нигяр', role: 'Colorist', exp: '9 лет', rating: '4.9', reviews: 211, sv: [0, 1], about: 'Сложное окрашивание и тонирование. Использую профессиональные красители, перед работой провожу консультацию.' }
+];
+
+const DATES = [
+  { dow: 'Вс', num: '13', free: '3 слота' }, { dow: 'Пн', num: '14', free: '8 слотов' },
+  { dow: 'Вт', num: '15', free: '6 слотов' }, { dow: 'Ср', num: '16', free: '—', off: true },
+  { dow: 'Чт', num: '17', free: '9 слотов' }, { dow: 'Пт', num: '18', free: '4 слота' },
+  { dow: 'Сб', num: '19', free: '2 слота' }, { dow: 'Вс', num: '20', free: '7 слотов' }
+];
+
+const TIMES = [
+  { label: 'Утро', slots: ['09:00', '09:45', '10:30', '11:15'], off: ['09:45'] },
+  { label: 'День', slots: ['12:00', '13:30', '14:15', '15:00', '15:45', '16:30'], off: ['13:30', '15:00'] },
+  { label: 'Вечер', slots: ['17:15', '18:00', '18:45', '19:30'], off: ['18:45'] }
+];
+
+const NAV = [
+  { key: 'home', name: 'Главная', d: 'M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9.5z' },
+  { key: 'list', name: 'Поиск', d: 'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-3.8-3.8' },
+  { key: 'bookings', name: 'Брони', d: 'M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1zM8 3v5M16 3v5M4 11h16' },
+  { key: 'fav', name: 'Избранное', d: 'M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z' },
+  { key: 'profile', name: 'Профиль', d: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20a7.5 7.5 0 0115 0' }
+];
+
+const UPCOMING = [
+  { idx: 0, salon: 'Atelier Nizami', service: 'Стрижка + борода · 1 ч 10 мин', master: 'Тогрул', address: 'Ичеришехер', price: 65, when: 'Завтра, 14 сент · 18:00', status: 'Подтверждено' },
+  { idx: 3, salon: 'Beau Quartier', service: 'Окрашивание · 2 ч', master: 'Нигяр', address: 'Ясамал', price: 140, when: 'Сб, 19 сент · 12:30', status: 'Ожидает салон' }
+];
+
+const PAST = [
+  { idx: 2, salon: 'Kaspi Ink', service: 'Тату-сеанс', when: '2 сент', rated: '5.0' },
+  { idx: 1, salon: 'Studio Mar', service: 'Маникюр', when: '24 авг', rated: '4.5' },
+  { idx: 0, salon: 'Atelier Nizami', service: 'Мужская стрижка', when: '16 авг', rated: '5.0' }
+];
+
+const segTab = (on) => 'flex:1;height:38px;border-radius:11px;border:0;cursor:pointer;font:700 13px/1 Manrope,sans-serif;background:' +
+  (on ? '#fff' : 'transparent') + ';color:' + (on ? '#0B1120' : '#8A93A6') + (on ? ';box-shadow:0 1px 3px rgba(11,17,32,.1)' : '');
+
+class Component extends DCLogic {
+  state = {
+    bookingsTab: 'up',
+    screen: 'home',
+    variant: 'A',
+    prev: 'home',
+    salonIdx: 0,
+    step: 1,
+    service: 0,
+    master: null,
+    date: 1,
+    time: null,
+    mapMode: false,
+    filters: { 'Свободно сегодня': true, 'Рейтинг 4.8+': false, 'До 3 км': false, 'До 60 ₼': false },
+    listTitle: 'Все салоны'
+  };
+
+  componentDidMount() {
+    if (this.props.homeVariant) this.setState({ variant: this.props.homeVariant });
+  }
+
+  go = (screen, extra) => {
+    this.setState(s => Object.assign({ prev: s.screen, screen }, extra || {}));
+    const el = document.querySelector('[style*="overflow-y:auto"]');
+    if (el) el.scrollTop = 0;
+  };
+
+  openSalon = (i, title) => this.go('salon', { salonIdx: i, step: 1, service: 0, master: null, time: null, listTitle: title || this.state.listTitle });
+
+  renderVals() {
+    const st = this.state;
+    const tint = i => TINTS[i % TINTS.length];
+    const salon = SALONS[st.salonIdx];
+    const pill = (on) => 'flex:none;height:36px;padding:0 14px;border-radius:12px;cursor:pointer;font:600 12.5px/1 Manrope,sans-serif;border:1px solid ' +
+      (on ? INDIGO : 'rgba(11,17,32,.1)') + ';background:' + (on ? '#EEF0FF' : '#fff') + ';color:' + (on ? INDIGO : '#3A4256');
+    const row = (on) => 'display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:18px;cursor:pointer;text-align:left;background:' +
+      (on ? '#F5F6FF' : '#fff') + ';border:1.5px solid ' + (on ? INDIGO : 'rgba(11,17,32,.08)');
+    const cell = (on, off) => 'padding:12px 0;border-radius:16px;cursor:' + (off ? 'default' : 'pointer') +
+      ';border:1.5px solid ' + (on ? INDIGO : 'rgba(11,17,32,.08)') + ';background:' + (on ? INDIGO : '#fff') +
+      ';color:' + (on ? '#fff' : (off ? '#C3C8D4' : INK)) + ';font-family:Manrope,sans-serif';
+    const slotStyle = (on, off) => 'height:44px;border-radius:14px;font:700 13px/1 Manrope,sans-serif;cursor:' + (off ? 'default' : 'pointer') +
+      ';border:1.5px solid ' + (on ? INDIGO : 'rgba(11,17,32,.08)') + ';background:' + (on ? INDIGO : (off ? '#F7F8FB' : '#fff')) +
+      ';color:' + (on ? '#fff' : (off ? '#C3C8D4' : INK));
+
+    const service = SERVICES[st.service];
+    const master = st.master === null ? null : MASTERS[st.master];
+    const date = DATES[st.date];
+    const time = st.time;
+
+    const services = SERVICES.map((v, i) => Object.assign({}, v, {
+      book: () => this.go('booking', { step: 1, service: i, master: null, time: null }),
+      pick: () => this.setState({ service: i }),
+      rowStyle: row(st.service === i)
+    }));
+    const masters = MASTERS.map((m, i) => Object.assign({}, m, {
+      tint: tint(i + 1),
+      pick: () => this.setState({ master: i }),
+      open: () => this.go('master', { masterIdx: i }),
+      rowStyle: row(st.master === i)
+    }));
+    const dates = DATES.map((d, i) => Object.assign({}, d, {
+      pick: () => { if (!d.off) this.setState({ date: i }); },
+      style: cell(st.date === i, d.off)
+    }));
+    const timeGroups = TIMES.map(g => ({
+      label: g.label,
+      slots: g.slots.map(t => {
+        const off = g.off.indexOf(t) >= 0;
+        return { t, pick: () => { if (!off) this.setState({ time: t }); }, style: slotStyle(time === t, off) };
+      })
+    }));
+
+    const canNext = st.step === 1 ? true : st.step === 2 ? master !== null : st.step === 3 ? true : time !== null;
+    const stepTitles = ['Выберите услугу', 'Выберите мастера', 'Выберите дату', 'Выберите время'];
+    const summaryBits = [service && service.name, master && master.name, st.step >= 3 ? date.num + ' сент' : null, time].filter(Boolean);
+
+    return {
+      isHomeA: st.screen === 'home' && st.variant === 'A',
+      isHomeB: st.screen === 'home' && st.variant === 'B',
+      isList: st.screen === 'list',
+      isSalon: st.screen === 'salon',
+      isBooking: st.screen === 'booking',
+      isMaster: st.screen === 'master',
+      isConfirm: st.screen === 'confirm',
+      isBookings: st.screen === 'bookings',
+      isProfile: st.screen === 'profile',
+      isStub: st.screen === 'fav',
+      stubTitle: 'Избранное',
+
+      upcomingMode: st.bookingsTab === 'up',
+      pastMode: st.bookingsTab === 'past',
+      tabUpcoming: () => this.setState({ bookingsTab: 'up' }),
+      tabPast: () => this.setState({ bookingsTab: 'past' }),
+      tabUpStyle: segTab(st.bookingsTab === 'up'),
+      tabPastStyle: segTab(st.bookingsTab !== 'up'),
+      upcoming: UPCOMING.map((b, i) => Object.assign({}, b, { tint: tint(b.idx), open: () => this.openSalon(b.idx) })),
+      past: PAST.map(b => Object.assign({}, b, { tint: tint(b.idx), open: () => this.openSalon(b.idx) })),
+
+      profileStats: [{ v: '12', k: 'Визитов' }, { v: '7', k: 'В избранном' }, { v: '4.9', k: 'Ваш рейтинг' }],
+      profileGroups: [
+        { title: 'Аккаунт', items: [
+          { name: 'Способы оплаты', hint: 'На месте', d: 'M3 8h18M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1z', go: () => {} },
+          { name: 'Избранное', hint: '7', d: 'M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z', go: () => this.go('fav') },
+          { name: 'Мои отзывы', hint: '9', d: 'M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4V6a1 1 0 011-1z', go: () => {} }
+        ] },
+        { title: 'Настройки', items: [
+          { name: 'Уведомления', hint: 'Вкл', d: 'M18 15V10a6 6 0 10-12 0v5l-2 3h16l-2-3zM10 21h4', go: () => {} },
+          { name: 'Язык', hint: 'Русский', d: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.4 3.8 5.4 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z', go: () => {} },
+          { name: 'Помощь', hint: '', d: 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 113.2 2.4c-.8.3-1.2 1-1.2 1.8v.3M12 17.2h.01', go: () => {} }
+        ] }
+      ],
+      showNav: ['home', 'list', 'bookings', 'fav', 'profile'].indexOf(st.screen) >= 0,
+
+      pickA: () => this.setState({ variant: 'A', screen: 'home' }),
+      pickB: () => this.setState({ variant: 'B', screen: 'home' }),
+      tabAStyle: 'height:30px;padding:0 14px;border-radius:9px;border:0;cursor:pointer;font:700 12px/1 Manrope,sans-serif;background:' + (st.variant === 'A' ? INK : 'transparent') + ';color:' + (st.variant === 'A' ? '#fff' : MUTED),
+      tabBStyle: 'height:30px;padding:0 14px;border-radius:9px;border:0;cursor:pointer;font:700 12px/1 Manrope,sans-serif;background:' + (st.variant === 'B' ? INK : 'transparent') + ';color:' + (st.variant === 'B' ? '#fff' : MUTED),
+
+      categories: CATS.map((c, i) => Object.assign({}, c, { open: () => this.go('list', { listTitle: c.name }) })),
+      brands: SALONS.slice(0, 3).map((s, i) => Object.assign({}, s, { tint: tint(i), open: () => this.openSalon(i, s.name) })),
+      salons: SALONS.map((s, i) => Object.assign({}, s, { tint: tint(i), open: () => this.openSalon(i) })),
+      todayList: SALONS.slice(0, 3).map((s, i) => ({
+        name: s.name, sub: s.meta, tint: tint(i), first: ['17:30', '15:00', '19:15'][i],
+        slots: [['17:30', '18:15', '19:00'], ['15:00', '16:30', '18:00'], ['19:15', '20:00', '20:45']][i],
+        open: () => this.openSalon(i)
+      })),
+      todayLabel: 'Вс, 13 сентября',
+      openList: () => this.go('list', { listTitle: 'Все салоны' }),
+      openFeatured: () => this.openSalon(0, 'Atelier Nizami'),
+
+      listTitle: st.listTitle,
+      listCount: SALONS.length + ' салона · Баку',
+      mapMode: st.mapMode,
+      mapBtn: st.mapMode ? 'Списком' : 'На карте',
+      toggleMap: () => this.setState({ mapMode: !st.mapMode }),
+      filters: Object.keys(st.filters).map(k => ({
+        name: k, style: pill(st.filters[k]),
+        toggle: () => this.setState(s => ({ filters: Object.assign({}, s.filters, { [k]: !s.filters[k] }) }))
+      })),
+
+      salonName: salon.name,
+      salonMeta: salon.meta,
+      salonRating: salon.rating,
+      salonTint: tint(st.salonIdx),
+      services, masters, dates, timeGroups,
+      ...(() => { const mi = st.masterIdx || 0, m = MASTERS[mi]; return {
+        mName: m.name, mRole: m.role, mRating: m.rating, mExp: m.exp, mReviews: m.reviews, mAbout: m.about, mTint: tint(mi + 1),
+        mServices: m.sv.map(k => Object.assign({}, SERVICES[k], { book: () => this.go('booking', { step: 3, service: k, master: mi, time: null }) })),
+        bookMaster: () => this.go('booking', { step: 1, service: m.sv[0], master: mi, time: null })
+      }; })(),
+      startBooking: () => this.go('booking', { step: 1, master: null, time: null }),
+
+      step: st.step,
+      step1: st.step === 1, step2: st.step === 2, step3: st.step === 3, step4: st.step === 4,
+      stepTitle: stepTitles[st.step - 1],
+      stepBars: [1, 2, 3, 4].map(n => ({ bg: n <= st.step ? INDIGO : 'rgba(11,17,32,.1)' })),
+      stepBack: () => st.step === 1 ? this.go('salon') : this.setState({ step: st.step - 1 }),
+      stepNext: () => { if (!canNext) return; st.step === 4 ? this.go('confirm') : this.setState({ step: st.step + 1 }); },
+      ctaLabel: st.step === 4 ? 'Подтвердить запись' : 'Далее',
+      ctaStyle: 'width:100%;height:54px;border:0;border-radius:18px;font:700 15px/1 Manrope,sans-serif;cursor:' + (canNext ? 'pointer' : 'default') +
+        ';background:' + (canNext ? INDIGO : '#E7E9F0') + ';color:' + (canNext ? '#fff' : '#A9B0BE') +
+        (canNext ? ';box-shadow:0 10px 24px -8px rgba(61,78,219,.7)' : ''),
+      summaryLine: summaryBits.length ? summaryBits.join(' · ') : 'Выберите услугу',
+      summaryPrice: service.price + ' ₼',
+
+      receipt: [
+        { k: 'Услуга', v: service.name + ' · ' + service.dur },
+        { k: 'Мастер', v: master ? master.name + ', ' + master.role : 'Любой свободный' },
+        { k: 'Дата', v: date.dow + ', ' + date.num + ' сентября' },
+        { k: 'Время', v: time || '18:00' }
+      ],
+      goHome: () => this.go('home', { step: 1, master: null, time: null }),
+      goBack: () => this.go(st.prev === st.screen ? 'home' : st.prev),
+
+      nav: NAV.map(n => ({
+        name: n.name, d: n.d,
+        color: st.screen === n.key ? INDIGO : '#A3AAB8',
+        go: () => this.go(n.key, n.key === 'list' ? { listTitle: 'Все салоны' } : {})
+      }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

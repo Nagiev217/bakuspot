@@ -30,3 +30,9 @@ yarn-error.*
 
 # рабочие папки промо-видео (кадры, node_modules, исходники рендера)
 brag-output*/
+
+# hyperframes: контрольные кадры и рендеры — пересобираются
+videos/*/snapshots/
+videos/*/renders/
+videos/*/.hyperframes/
+videos/*/node_modules/

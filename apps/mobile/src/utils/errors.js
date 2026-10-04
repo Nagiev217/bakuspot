@@ -79,6 +79,9 @@ const SERVER_MESSAGES = {
   'У вас уже 3 активные записи в этом салоне — дождитесь визита или отмените одну': 'server.tooManyBookings',
   'Сначала отвяжите или передайте свой бизнес — аккаунт владельца активного салона нельзя удалить напрямую':
     'server.ownerCannotDelete',
+  'Вы больше не можете оставлять отзывы': 'server.reviewBanned',
+  'Нельзя пожаловаться на свой отзыв': 'server.ownReviewReport',
+  'Отзыв не найден': 'server.reviewNotFound',
 };
 
 // Пункты чек-листа из publish_business (0025).

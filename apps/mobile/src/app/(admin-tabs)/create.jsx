@@ -11,10 +11,12 @@ import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { t, categoryName } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const PERIODS = [1, 3, 6, 12];
 
 export default function AdminCreateBusiness() {
+  const safeTop = useSafeTop(12);
   const [categories, setCategories] = useState([]);
   const [categoryId, setCategoryId] = useState(null);
   const [name, setName] = useState('');
@@ -79,7 +81,7 @@ export default function AdminCreateBusiness() {
 
   if (result) {
     return (
-      <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.screen}>
+      <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.screen, { paddingTop: safeTop }]}>
         <Text style={styles.title}>{t('admin_tabs_create.6')}</Text>
         <Text style={styles.subtitle}>
           «{result.businessName}{t('admin_tabs_create.7')}{' '}{formatDateRu(paidUntil)}{t('admin_tabs_create.8')}</Text>
@@ -102,7 +104,7 @@ export default function AdminCreateBusiness() {
   }
 
   return (
-    <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.screen}>
+    <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.screen, { paddingTop: safeTop }]}>
       <Text style={styles.title}>{t('common.3')}</Text>
 
       <Text style={styles.section}>{t('common.4')}</Text>
@@ -160,7 +162,7 @@ export default function AdminCreateBusiness() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flexGrow: 1, padding: SPACING.xl, paddingTop: 56, paddingBottom: 40, backgroundColor: COLORS.white, gap: 0 },
+  screen: { flexGrow: 1, padding: SPACING.xl, paddingBottom: 40, backgroundColor: COLORS.white, gap: 0 },
   title: { fontFamily: FONT.extrabold, fontSize: TEXT_SIZE.xxl, color: COLORS.ink, letterSpacing: -0.6, marginBottom: SPACING.lg },
   subtitle: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.md, color: COLORS.sub, marginBottom: SPACING.lg, lineHeight: 20 },
   section: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.lg, color: COLORS.ink, marginTop: SPACING.md, marginBottom: SPACING.md },

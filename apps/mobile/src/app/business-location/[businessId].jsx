@@ -1,11 +1,15 @@
 // Владелец отмечает салон на карте (0032). Метка всегда в центре экрана —
 // двигается карта, а не метка: так точнее, чем перетаскивать маркер пальцем.
+// Касание карты переносит точку туда, куда нажали (карта подъезжает, метка
+// оказывается на месте касания). Пока карта движется, метка приподнята —
+// видно, что она «держится» за центр и опустится, когда карта остановится.
 // Найти место можно поиском по адресу или кнопкой «Моё местоположение»
 // (если владелец сейчас в салоне). Под картой — адрес, который система
 // определила по точке; если текстовый адрес салона пуст, сохраним его.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, ActivityIndicator, Alert, Keyboard } from 'react-native';
 import MapView from 'react-native-maps';
+import Animated from 'react-native-reanimated';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { ArrowLeft, MapPin, LocateFixed, Search } from 'lucide-react-native';
@@ -15,6 +19,8 @@ import { getMyBusiness, updateBusiness } from '@/utils/supabase/business';
 import { BAKU, hasLocation } from '@/utils/maps';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
+import { useReducedMotion } from '@/utils/useReducedMotion';
 
 const ZOOM = { latitudeDelta: 0.008, longitudeDelta: 0.008 };
 
@@ -25,6 +31,7 @@ function formatAddress(a) {
 }
 
 export default function BusinessLocation() {
+  const safeTop = useSafeTop(12);
   const { businessId } = useLocalSearchParams();
   const mapRef = useRef(null);
   const [business, setBusiness] = useState(null);
@@ -33,6 +40,8 @@ export default function BusinessLocation() {
   const [detected, setDetected] = useState('');
   const [busy, setBusy] = useState(null); // 'search' | 'locate' | 'save'
   const [error, setError] = useState(null);
+  const [moving, setMoving] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useFocusEffect(
     useCallback(() => {
@@ -131,10 +140,16 @@ export default function BusinessLocation() {
   return (
     <View style={styles.screen}>
       <MapView
+        userInterfaceStyle="light"
         ref={mapRef}
         style={StyleSheet.absoluteFill}
         initialRegion={{ ...center, ...ZOOM }}
-        onRegionChangeComplete={(r) => setCenter({ latitude: r.latitude, longitude: r.longitude })}
+        onRegionChange={() => !moving && setMoving(true)}
+        onRegionChangeComplete={(r) => {
+          setMoving(false);
+          setCenter({ latitude: r.latitude, longitude: r.longitude });
+        }}
+        onPress={(e) => e.nativeEvent?.coordinate && moveTo(e.nativeEvent.coordinate)}
         showsUserLocation
         showsMyLocationButton={false}
         toolbarEnabled={false}
@@ -142,10 +157,18 @@ export default function BusinessLocation() {
 
       {/* Метка в центре: кончик иглы — ровно в точке, которую сохраним. */}
       <View pointerEvents="none" style={styles.pinWrap}>
-        <MapPin size={40} color={COLORS.indigo} fill={COLORS.white} strokeWidth={2.2} />
+        <Animated.View
+          style={[
+            !reducedMotion && { transitionProperty: 'transform', transitionDuration: '150ms', transitionTimingFunction: 'ease-out' },
+            { transform: [{ translateY: moving ? -12 : 0 }] },
+          ]}
+        >
+          <MapPin size={40} color={COLORS.indigo} fill={COLORS.white} strokeWidth={2.2} />
+        </Animated.View>
+        <View style={[styles.pinShadow, { opacity: moving ? 1 : 0 }]} />
       </View>
 
-      <View style={styles.top}>
+      <View style={[styles.top, { top: safeTop }]}>
         <PressableScale style={styles.iconButton} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
           <ArrowLeft size={18} color={COLORS.ink} />
         </PressableScale>
@@ -196,7 +219,9 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.surface },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white, padding: SPACING.xl },
   pinWrap: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', paddingBottom: 40 },
-  top: { position: 'absolute', top: 56, left: SPACING.lg, right: SPACING.lg, flexDirection: 'row', gap: SPACING.sm },
+  // Тень под остриём — точка, куда метка опустится (в центре экрана).
+  pinShadow: { position: 'absolute', top: '50%', marginTop: -3, width: 10, height: 6, borderRadius: 5, backgroundColor: 'rgba(11,17,32,.35)' },
+  top: { position: 'absolute', left: SPACING.lg, right: SPACING.lg, flexDirection: 'row', gap: SPACING.sm },
   iconButton: { width: 44, height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.white, alignItems: 'center', justifyContent: 'center', shadowColor: '#0B1120', shadowOpacity: 0.15, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
   searchBox: { flex: 1, flexDirection: 'row', alignItems: 'center', height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.white, paddingLeft: SPACING.md, shadowColor: '#0B1120', shadowOpacity: 0.15, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
   searchInput: { flex: 1, fontFamily: FONT.medium, fontSize: TEXT_SIZE.md, color: COLORS.text },

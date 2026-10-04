@@ -15,8 +15,10 @@ import { useReducedMotion } from '@/utils/useReducedMotion';
 import SignInPrompt from '@/components/SignInPrompt';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 export default function Favorites() {
+  const safeTop = useSafeTop(12);
   const uid = useAuthStore((s) => s.uid);
   const [businesses, setBusinesses] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,7 +66,7 @@ export default function Favorites() {
   if (!uid) {
     return (
       <View style={styles.screen}>
-        <Text style={styles.title}>{t('common.43')}</Text>
+        <Text style={[styles.title, { paddingTop: safeTop }]}>{t('common.43')}</Text>
         <SignInPrompt
           title={t('client_tabs_favorites.2')}
           subtitle={t('client_tabs_favorites.3')}
@@ -76,7 +78,7 @@ export default function Favorites() {
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.title}>{t('common.43')}</Text>
+      <Text style={[styles.title, { paddingTop: safeTop }]}>{t('common.43')}</Text>
       {error && <Text style={styles.errorText}>{error}</Text>}
       {businesses.length === 0 ? (
         <View style={styles.center}>
@@ -113,7 +115,7 @@ export default function Favorites() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40 },
-  title: { fontFamily: FONT.extrabold, fontSize: TEXT_SIZE.xxl, color: COLORS.ink, letterSpacing: -0.6, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  title: { fontFamily: FONT.extrabold, fontSize: TEXT_SIZE.xxl, color: COLORS.ink, letterSpacing: -0.6, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, paddingHorizontal: SPACING.xl },
   icon: { width: 62, height: 62, borderRadius: RADIUS.lg, backgroundColor: COLORS.surface },
   emptyTitle: { fontFamily: FONT.bold, fontSize: 17, color: COLORS.ink, marginTop: SPACING.lg },

@@ -14,10 +14,12 @@ import { getMaster, uploadMasterPhotoFile, updateMyMasterProfile } from '@/utils
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const BIO_MAX = 500;
 
 export default function MyMasterProfile() {
+  const safeTop = useSafeTop(12);
   const masterId = useAuthStore((s) => s.masterId);
   const [name, setName] = useState('');
   const [bio, setBio] = useState('');
@@ -123,7 +125,7 @@ export default function MyMasterProfile() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -187,7 +189,7 @@ export default function MyMasterProfile() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white, padding: SPACING.xl },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 44, height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   content: { padding: SPACING.xl, paddingTop: SPACING.sm, gap: SPACING.sm, alignItems: 'stretch' },

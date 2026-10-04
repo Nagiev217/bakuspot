@@ -1,0 +1,6 @@
+BakuSpot — мобильное приложение записи в салоны Баку (барбершопы, красота, ногти, ресницы, массаж, тату).
+Реальный UI-копирайт (az): "Xidmət seçin", "Usta seçin", "Tarix seçin", "Yazılışı təsdiqlə", "Cəmi",
+"Müraciət göndərildi", "Usta yazılışı 2 saat ərzində təsdiqləyəcək — bildiriş göndərəcəyik. Ödəniş yerində.",
+Push: "Yazılış təsdiqləndi" / "{service} — {when}". Home: "Yaxınlıqda", "Bu yaxınlarda baxdıqlarınız".
+Категории: Bərbərxana, Gözəllik, Dırnaq, Kirpik, Masaj, Tatu.
+Brief concept: "Перезвоните позже" — busy signal + WhatsApp "уточню у мастера" vs one tap in the app.

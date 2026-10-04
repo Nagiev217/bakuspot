@@ -16,6 +16,7 @@ import { bakuToday, addDaysISO } from '@/components/DateTimeGrid';
 import { friendlyError } from '@/utils/errors';
 import { dowShort, dayMonthShort } from '@/utils/i18n/dates';
 import { t } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const DAYS_WINDOW = 14;
 
@@ -35,6 +36,7 @@ function dowOf(iso) {
 }
 
 export default function BookingRequest() {
+  const safeTop = useSafeTop(12);
   const { bookingId } = useLocalSearchParams();
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -175,7 +177,7 @@ export default function BookingRequest() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => router.back()} accessibilityLabel={t('common.40')}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -363,7 +365,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, padding: SPACING.xl, textAlign: 'center' },
   errorInline: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, marginTop: SPACING.md },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 44, height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   body: { padding: SPACING.xl, paddingTop: SPACING.sm, paddingBottom: 190 },

@@ -1,0 +1,48 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(assets/fonts/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; font-weight: 800; src: url(assets/fonts/Inter_700Bold.ttf); }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, IFB, sans-serif; -webkit-font-smoothing: antialiased; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#f06-confirmed-bg { position: absolute; inset: 0; background: #F4F5F9; overflow: hidden; }
+#f06-confirmed-blur { position: absolute; left: 0; top: 0; width: 1080px; filter: blur(14px); opacity: 0.35; }
+#f06-confirmed-banner { position: absolute; left: 54px; right: 54px; top: 110px; background: rgba(255,255,255,.97); border-radius: 54px; padding: 40px; display: flex; gap: 34px; align-items: flex-start; box-shadow: 0 22px 64px rgba(11,17,32,.14); }
+#f06-confirmed-icon { flex: none; width: 120px; height: 120px; border-radius: 28px; background: #3D4EDB; display: flex; align-items: center; justify-content: center; }
+#f06-confirmed-txt { flex: 1; }
+#f06-confirmed-meta { display: flex; justify-content: space-between; font-weight: 700; font-size: 30px; color: #8A93A6; letter-spacing: 0.04em; }
+#f06-confirmed-t1 { margin-top: 8px; font-weight: 800; font-size: 48px; color: #0B1120; letter-spacing: -0.02em; }
+#f06-confirmed-t2 { margin-top: 6px; font-weight: 600; font-size: 40px; color: #3B4357; }
+#f06-confirmed-l1 { position: absolute; left: 76px; top: 960px; font-weight: 800; font-size: 140px; line-height: 1.05; letter-spacing: -0.045em; color: #0B1120; }
+#f06-confirmed-l2 { position: absolute; left: 76px; top: 1150px; font-weight: 800; font-size: 140px; line-height: 1.05; letter-spacing: -0.045em; color: #3D4EDB; }
+
+  </style>
+  <div data-hf-id="hf-5fau" id="root" data-composition-id="06-confirmed" data-width="1080" data-height="1920" data-duration="4.5">
+
+    <div data-hf-id="hf-yjh3" id="f06-confirmed-bg" class="clip" data-start="0" data-duration="4.5" data-track-index="0"><img data-hf-id="hf-31q0" id="f06-confirmed-blur" data-layout-allow-overflow="" src="assets/app/06-time.png" alt=""></div>
+    <div data-hf-id="hf-y0ja" id="f06-confirmed-banner">
+      <div data-hf-id="hf-e8k7" id="f06-confirmed-icon"><svg data-hf-id="hf-69gp" width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path data-hf-id="hf-2q26" d="M20 6 9 17l-5-5" /></svg></div>
+      <div data-hf-id="hf-h20c" id="f06-confirmed-txt"><div data-hf-id="hf-wqy3" id="f06-confirmed-meta"><span data-hf-id="hf-6dzg">BAKUSPOT</span><span data-hf-id="hf-o201">indi</span></div><div data-hf-id="hf-4t9c" id="f06-confirmed-t1">Yazılış təsdiqləndi</div><div data-hf-id="hf-1h89" id="f06-confirmed-t2">Kişi saç kəsimi — Şənbə, 15:00</div></div>
+    </div>
+    <div data-hf-id="hf-dxpb" id="f06-confirmed-l1">Zəng yox.</div>
+    <div data-hf-id="hf-0e67" id="f06-confirmed-l2">Gözləmək yox.</div>
+
+  </div>
+  <script>
+    (function () {
+      const P = "#f06-confirmed-";
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(P + "banner", { y: -360, opacity: 1 }, { y: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.5);
+      tl.fromTo(P + "banner", { scale: 1 }, { scale: 1.015, duration: 1.8, ease: "sine.inOut", immediateRender: false }, 1.6);
+      tl.fromTo(P + "l1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.7);
+      tl.fromTo(P + "l2", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.3);
+
+      window.__timelines["06-confirmed"] = tl;
+    })();
+  </script>
+</template>

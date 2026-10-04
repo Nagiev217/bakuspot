@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "preferences": {
+    "destination": {
+      "value": "reels-tiktok-shorts",
+      "confirmed_in": [
+        "bakuspot-promo"
+      ],
+      "updated_at": "2026-10-03T20:51:50.398Z"
+    },
+    "aspect": {
+      "value": "1080x1920",
+      "confirmed_in": [
+        "bakuspot-promo"
+      ],
+      "updated_at": "2026-10-03T20:51:50.502Z"
+    },
+    "language": {
+      "value": "az",
+      "confirmed_in": [
+        "bakuspot-promo"
+      ],
+      "updated_at": "2026-10-03T20:51:50.633Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "bakuspot-promo"
+      ],
+      "updated_at": "2026-10-03T20:51:50.779Z"
+    },
+    "storyboard": {
+      "value": "yes",
+      "confirmed_in": [
+        "bakuspot-promo"
+      ],
+      "updated_at": "2026-10-03T20:51:50.897Z"
+    },
+    "style_preset.product-launch-video": {
+      "value": "blue-professional",
+      "confirmed_in": [
+        "bakuspot-promo"
+      ],
+      "updated_at": "2026-10-03T20:55:24.925Z"
+    }
+  },
+  "sightings": {}
+}

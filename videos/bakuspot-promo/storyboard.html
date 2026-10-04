@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BakuSpot — storyboard v2</title>
+<style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(capture/assets/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(capture/assets/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(capture/assets/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(capture/assets/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; src: url(capture/assets/Inter_700Bold.ttf); }
+:root {
+  --indigo:#3D4EDB; --ink:#0B1120; --sub:#8A93A6; --surface:#F4F5F9; --i50:#EEF0FF; --star:#F5A623;
+  --oldbg:#1A1F2B; --oldink:#9AA3B5; --oldcard:#252B39; --oldline:#323A4B;
+  --page:#E9EBF1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--ink); font-family: Manrope, IFB, system-ui, sans-serif; padding: 40px 32px 80px; }
+header { max-width: 1400px; margin: 0 auto 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+h1 { font-weight: 800; font-size: 34px; letter-spacing: -1px; }
+h1 span { color: var(--indigo); }
+.dek { color: #5B6478; font-weight: 500; font-size: 15px; margin-top: 6px; max-width: 760px; line-height: 1.5; }
+.tag { font-weight: 700; font-size: 13px; background: #fff; border-radius: 100px; padding: 8px 14px; color: var(--indigo); }
+.act { max-width: 1400px; margin: 22px auto 12px; font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5B6478; display: flex; gap: 10px; align-items: center; }
+.act::after { content: ""; flex: 1; height: 1px; background: #CBD0DB; }
+.grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.item { display: flex; flex-direction: column; gap: 10px; }
+.cell { aspect-ratio: 9 / 16; container-type: inline-size; position: relative; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 1px 0 rgba(11,17,32,.06); }
+.lab { display: flex; justify-content: space-between; font-weight: 700; font-size: 12.5px; }
+.lab i { font-style: normal; color: var(--sub); font-weight: 600; }
+.note { font-size: 13px; line-height: 1.5; color: #3B4357; font-weight: 500; }
+.note b { color: var(--ink); }
+.chip { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 100px; background: #fff; color: #5B6478; }
+.abs { position: absolute; }
+/* shared in-cell pieces (sizes in cqw: 1cqw = 10.8px on the 1080 canvas) */
+.dark { background: #000; }
+.old { background: var(--oldbg); color: var(--oldink); }
+.big { font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
+.safe { left: 7cqw; right: 7cqw; }
+.pulse { height: .5cqw; background: var(--oldline); border-radius: 1cqw; }
+.pulse.on { background: var(--oldink); }
+.callav { width: 26cqw; height: 26cqw; border-radius: 50%; background: var(--oldcard); margin: 0 auto; display: grid; place-items: center; font-weight: 800; font-size: 9cqw; color: #5F687C; }
+.btnred { width: 16cqw; height: 16cqw; border-radius: 50%; background: #6B2E35; margin: 0 auto; }
+.bub { padding: 3cqw 4cqw; border-radius: 4cqw; font-weight: 600; font-size: 4.4cqw; line-height: 1.3; max-width: 74cqw; }
+.bub.me { background: #2F4A3A; color: #C9D6CC; margin-left: auto; border-bottom-right-radius: 1cqw; }
+.bub.them { background: var(--oldcard); color: var(--oldink); border-bottom-left-radius: 1cqw; }
+.ts { font-size: 2.8cqw; font-weight: 600; opacity: .6; margin-top: 1cqw; text-align: right; }
+.photo { background: linear-gradient(135deg,#C9B49A,#7E6A55); }
+.pill { border-radius: 100px; font-weight: 700; display: inline-block; }
+.slot { border-radius: 2.4cqw; font-weight: 700; font-size: 4cqw; text-align: center; padding: 3cqw 0; }
+.slot.free { background: var(--surface); color: var(--ink); }
+.slot.busy { background: #fff; color: #C7CBD6; text-decoration: line-through; border: .3cqw solid #EDEFF4; }
+.slot.pick { background: var(--indigo); color: #fff; }
+.cta { background: var(--indigo); color: #fff; border-radius: 3.6cqw; font-weight: 800; font-size: 5cqw; text-align: center; padding: 5cqw 0; }
+.shot { position:absolute; left:0; right:0; width:100%; display:block; }
+.tokens { padding: 6cqw; display: flex; flex-direction: column; gap: 4cqw; font-size: 4cqw; }
+.sw { display: flex; gap: 2cqw; flex-wrap: wrap; }
+.sw div { width: 14cqw; height: 14cqw; border-radius: 3cqw; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>BakuSpot · <span>«Sonra zəng edin»</span> — storyboard v2</h1>
+    <p class="dek">Köhnə yol vs yeni yol. Soyuq məşğul siqnalı və WhatsApp gözləməsi → bir toxunuş və bir yumşaq bildiriş səsi. Diktor yoxdur, bütün mətn ekranda.</p>
+  </div>
+  <span class="tag">1080×1920 · 30s · 7 kadr · az</span>
+</header>
+
+<div class="act">Akt I — köhnə yol (soyuq, səssiz musiqi)</div>
+<div class="grid">
+
+  <!-- 01 -->
+  <div class="item" id="frame-01">
+    <div class="cell dark">
+      <div class="abs safe" style="top:44cqw; display:flex; gap:2cqw;">
+        <div class="pulse on" style="flex:1"></div><div class="pulse" style="flex:1"></div><div class="pulse on" style="flex:1"></div><div class="pulse" style="flex:1"></div>
+      </div>
+      <div class="abs safe big" style="top:84cqw; font-size:15cqw; color:var(--oldink);">Məşğuldur.</div>
+      <div class="abs safe" style="top:104cqw; font-size:3.6cqw; font-weight:600; color:#4A5265;">tuut… tuut… tuut…</div>
+    </div>
+    <div class="lab">01 · MƏŞĞULDUR <i>hook · 0.0–3.0</i></div>
+    <p class="note"><b>Qara ekran, məşğul siqnalı.</b> Hər “tuut” ilə nazik xətt döyünür; ~2s-də «Məşğuldur.» soyuq boz rəngdə yerinə düşür.</p>
+    <span class="chip">→ cut</span>
+  </div>
+
+  <!-- 02 -->
+  <div class="item" id="frame-02">
+    <div class="cell old">
+      <div class="abs safe" style="top:22cqw; text-align:center;">
+        <div class="callav">S</div>
+        <div style="margin-top:6cqw; font-weight:800; font-size:7cqw; color:#C3CAD7;">Salon</div>
+        <div style="margin-top:1.5cqw; font-weight:600; font-size:4cqw;">zəng edilir…</div>
+      </div>
+      <div class="abs safe big" style="top:98cqw; font-size:11cqw; color:#C3CAD7;">3-cü cəhd</div>
+      <div class="abs safe" style="top:112cqw; font-weight:600; font-size:4cqw; opacity:.55;">1-ci → 2-ci → 3-cü</div>
+      <div class="abs safe big" style="top:128cqw; font-size:8cqw;">Yenə məşğuldur.</div>
+      <div class="abs" style="left:0; right:0; top:156cqw;"><div class="btnred"></div></div>
+    </div>
+    <div class="lab">02 · ZƏNG, ZƏNG <i>pain · 3.0–7.0</i></div>
+    <p class="note"><b>Cəhd sayğacı yerində dəyişir</b> 1 → 2 → 3, hər dəyişmədə vibrasiya. «Yenə məşğuldur.» sonda gəlir.</p>
+    <span class="chip">→ crossfade</span>
+  </div>
+
+  <!-- 03 -->
+  <div class="item" id="frame-03">
+    <div class="cell old">
+      <div class="abs" style="left:0; right:0; top:0; height:24cqw; background:#141822; display:flex; align-items:flex-end; padding:0 7cqw 4cqw; gap:3cqw;">
+        <div style="width:9cqw;height:9cqw;border-radius:50%;background:var(--oldcard)"></div>
+        <div><div style="font-weight:800; font-size:4.4cqw; color:#C3CAD7;">Salon</div><div style="font-size:3cqw; font-weight:600;">yazır…</div></div>
+        <div style="margin-left:auto; font-weight:800; font-size:5cqw; color:#C3CAD7;">17:40</div>
+      </div>
+      <div class="abs safe" style="top:34cqw; display:flex; flex-direction:column; gap:4cqw;">
+        <div class="bub me">Salam! Şənbə 15:00 boşdur?<div class="ts">14:02</div></div>
+        <div class="bub them">Ustadan soruşub yazaram<div class="ts">14:09</div></div>
+        <div class="bub them" style="width:26cqw; white-space:nowrap; letter-spacing:.2em; text-align:center;">• • •</div>
+      </div>
+      <div class="abs safe big" style="top:128cqw; font-size:10cqw; color:#C3CAD7;">Və gözləyirsən.</div>
+      <div class="abs safe" style="top:148cqw; font-size:3.6cqw; font-weight:600; opacity:.6;">14:02 → 17:40</div>
+    </div>
+    <div class="lab">03 · WHATSAPP <i>pain · 7.0–12.0</i></div>
+    <p class="note"><b>Cavab canlı yazılır,</b> sonra «yazır…» donur; başlıqdakı saat 14:02 → 17:40 tullanır. Alt sətir sonda.</p>
+    <span class="chip">→ cut (split)</span>
+  </div>
+
+  <!-- 04 -->
+  <div class="item" id="frame-04">
+    <div class="cell">
+      <div class="abs old" style="left:0; right:0; top:0; height:86cqw;">
+        <div class="abs safe" style="top:16cqw; display:flex; flex-direction:column; gap:3cqw; opacity:.55; transform:scale(.86); transform-origin:top left;">
+          <div class="bub me">Salam! Şənbə 15:00 boşdur?</div>
+          <div class="bub them">Ustadan soruşub yazaram</div>
+          <div class="bub them" style="width:26cqw; white-space:nowrap; letter-spacing:.2em; text-align:center;">• • •</div>
+        </div>
+      </div>
+      <div class="abs" style="left:0; right:0; top:83cqw; text-align:center; z-index:2;">
+        <span class="pill" style="background:#fff; color:var(--indigo); font-size:4.4cqw; padding:1.6cqw 6cqw; box-shadow:0 1cqw 4cqw rgba(11,17,32,.15);">və ya</span>
+      </div>
+      <div class="abs" style="left:0;right:0;top:92cqw;bottom:0;overflow:hidden;"><img class="shot" style="top:0" src="capture/app/02-salon.png"></div>
+    </div>
+    <div class="lab">04 · VƏ YA… <i>intro · 12.0–16.0</i></div>
+    <p class="note"><b>Kadr yuxarı/aşağı bölünür.</b> Donmuş çat yuxarı sıxılır, aşağıdan tətbiqin real KINGSTON ekranı qalxır — rəng məhsulla gəlir. Musiqi burada başlayır.</p>
+    <span class="chip">→ crossfade (kart böyüyür)</span>
+  </div>
+</div>
+
+<div class="act">Akt II — yeni yol (indigo, musiqi)</div>
+<div class="grid">
+
+  <!-- 05 -->
+  <div class="item" id="frame-05">
+    <div class="cell" style="background:var(--surface);">
+      <div class="abs" style="left:0;right:0;top:9cqw;text-align:center;"><span class="pill" style="background:#fff; color:var(--ink); font-size:6cqw; padding:3cqw 7cqw; font-weight:800; box-shadow:0 1.4cqw 5cqw rgba(11,17,32,.10);">4 addım. Zəngsiz.</span></div>
+      <div class="abs" style="left:18cqw; width:64cqw; top:26cqw; aspect-ratio:390/844; border-radius:9cqw; background:#0B1120; padding:1.8cqw; box-shadow:0 4cqw 10cqw rgba(11,17,32,.22);">
+        <div style="width:100%;height:100%;border-radius:7.4cqw;overflow:hidden;position:relative;background:#fff;">
+          <img src="capture/app/06-time.png" style="width:100%;display:block;">
+          <div class="abs" style="left:26cqw; top:119cqw; width:8cqw; height:8cqw; border-radius:50%; border:.5cqw solid rgba(255,255,255,.95); background:rgba(255,255,255,.3);"></div>
+        </div>
+      </div>
+    </div>
+    <div class="lab">05 · BİR TOXUNUŞ <i>demo · 16.0–22.0</i></div>
+    <p class="note"><b>Telefonda real ekranlar ardıcıl sola sürüşür:</b> xidmət → usta → Ş 10 → 15:00; hər seçimdə toxunuş dalğası, sonda «Yazılışı təsdiqlə».</p>
+    <span class="chip">→ cut (səssizlik)</span>
+  </div>
+
+  <!-- 06 -->
+  <div class="item" id="frame-06">
+    <div class="cell" style="background:var(--surface);">
+      <img class="shot" style="top:0; filter:blur(1.2cqw); opacity:.35" src="capture/app/06-time.png">
+      <div class="abs" style="left:5cqw; right:5cqw; top:10cqw; background:rgba(255,255,255,.96); border-radius:5cqw; padding:4cqw; display:flex; gap:3.4cqw; box-shadow:0 2cqw 6cqw rgba(11,17,32,.12);">
+        <div style="width:11cqw;height:11cqw;border-radius:2.6cqw;background:var(--indigo);flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:5cqw;">B</div>
+        <div style="flex:1;">
+          <div style="display:flex; justify-content:space-between; font-size:3cqw; font-weight:600; color:var(--sub);"><span>BAKUSPOT</span><span>indi</span></div>
+          <div style="font-weight:800; font-size:4.4cqw; margin-top:.8cqw;">Yazılış təsdiqləndi</div>
+          <div style="font-weight:600; font-size:3.8cqw; color:#3B4357; margin-top:.6cqw;">Kişi saç kəsimi — Şənbə, 15:00</div>
+        </div>
+      </div>
+      <div class="abs safe big" style="top:92cqw; font-size:13cqw;">Zəng yox.</div>
+      <div class="abs safe big" style="top:110cqw; font-size:13cqw; color:var(--indigo);">Gözləmək yox.</div>
+    </div>
+    <div class="lab">06 · TƏSDİQLƏNDİ <i>benefit · 22.0–26.0</i></div>
+    <p class="note"><b>0.5s səssizlik, sonra push yuxarıdan düşür</b> bir yumşaq səslə. İki sətir ardıcıl yerinə oturur.</p>
+    <span class="chip">→ crossfade (indigo-ya)</span>
+  </div>
+
+  <!-- 07 -->
+  <div class="item" id="frame-07">
+    <div class="cell" style="background:var(--indigo); color:#fff;">
+      <div class="abs" style="left:0;right:0;top:66cqw;text-align:center;">
+        <div style="width:20cqw;height:20cqw;border-radius:5cqw;background:#fff;margin:0 auto;display:grid;place-items:center;color:var(--indigo);font-weight:800;font-size:10cqw;">✓</div>
+        <div class="big" style="margin-top:6cqw; font-size:15cqw;">BakuSpot</div>
+        <div style="margin-top:4cqw; font-weight:600; font-size:4.8cqw; opacity:.85; padding:0 10cqw; line-height:1.35;">Bakının salonları — bir toxunuşda</div>
+      </div>
+      <div class="abs" style="left:0;right:0;top:150cqw;text-align:center;">
+        <span class="pill" style="background:#fff; color:var(--indigo); font-size:5cqw; padding:3.4cqw 9cqw; font-weight:800;">Tətbiqi yüklə</span>
+      </div>
+    </div>
+    <div class="lab">07 · BAKUSPOT <i>cta · 26.0–30.0</i></div>
+    <p class="note"><b>Loqo işarəsi yığılır,</b> sonra söz-marka, slogan və CTA düyməsi ardıcıl gəlir. Son kadr — poster.</p>
+    <span class="chip">son</span>
+  </div>
+
+  <!-- tokens -->
+  <div class="item">
+    <div class="cell" style="background:#fff;">
+      <div class="tokens">
+        <div style="font-weight:800; font-size:5cqw;">Tokens</div>
+        <div class="sw">
+          <div style="background:#3D4EDB"></div><div style="background:#0B1120"></div><div style="background:#F4F5F9; border:.3cqw solid #E3E6EE"></div><div style="background:#EEF0FF"></div><div style="background:#F5A623"></div>
+        </div>
+        <div style="font-weight:700; color:var(--sub); font-size:3.2cqw;">Köhnə yol</div>
+        <div class="sw"><div style="background:#000"></div><div style="background:#1A1F2B"></div><div style="background:#252B39"></div><div style="background:#9AA3B5"></div></div>
+        <div style="font-weight:800; font-size:7cqw; letter-spacing:-.03em;">Manrope 800</div>
+        <div style="font-weight:600; font-size:4cqw;">Manrope 600 — UI mətni</div>
+        <div style="font-weight:700; font-size:3.4cqw; color:var(--sub); line-height:1.5;">Ə → Inter Bold (Manrope-da yoxdur)<br>Qadağa: uydurma rəqəm, rəy, kölgəli kartlar (yalnız push)</div>
+        <div style="font-weight:800; font-size:3.4cqw; margin-top:2cqw;">Seam map</div>
+        <div style="font-weight:600; font-size:3.2cqw; line-height:1.6; color:#3B4357;">01 ▸cut▸ 02 ▸xfade▸ 03 ▸cut/split▸ 04 ▸xfade/grow▸ 05 ▸cut▸ 06 ▸xfade▸ 07</div>
+      </div>
+    </div>
+    <div class="lab">TOKENS · SEAMS <i>&nbsp;</i></div>
+  </div>
+</div>
+</body>
+</html>

@@ -29,6 +29,7 @@ export default function SalonLocation({ business }) {
         <>
           <PressableScale style={styles.mapBox} onPress={route} accessibilityLabel={t('map.route')}>
             <MapView
+              userInterfaceStyle="light"
               style={StyleSheet.absoluteFill}
               pointerEvents="none"
               liteMode

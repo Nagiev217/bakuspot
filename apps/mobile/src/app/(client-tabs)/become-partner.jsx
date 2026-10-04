@@ -8,6 +8,7 @@ import PressableScale from '@/components/PressableScale';
 import { PARTNER_WHATSAPP, hasPartnerWhatsapp, whatsappUrl } from '@/utils/contact';
 import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { t } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const points = () => [
   { Icon: CalendarCheck, text: t('client_tabs_become_partner.1') },
@@ -16,6 +17,7 @@ const points = () => [
 ];
 
 export default function BecomePartner() {
+  const safeTop = useSafeTop(12);
   async function openWhatsapp() {
     if (!hasPartnerWhatsapp()) {
       Alert.alert(t('client_tabs_become_partner.4'), t('client_tabs_become_partner.5'));
@@ -29,7 +31,7 @@ export default function BecomePartner() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
+    <ScrollView contentContainerStyle={[styles.screen, { paddingTop: safeTop }]}>
       <Text style={styles.title}>{t('common.37')}</Text>
       <Text style={styles.subtitle}>{t('client_tabs_become_partner.8')}</Text>
 
@@ -53,7 +55,7 @@ export default function BecomePartner() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flexGrow: 1, padding: SPACING.xl, paddingTop: 56, backgroundColor: COLORS.white },
+  screen: { flexGrow: 1, padding: SPACING.xl, backgroundColor: COLORS.white },
   title: { fontFamily: FONT.extrabold, fontSize: TEXT_SIZE.xxl, color: COLORS.ink, letterSpacing: -0.6 },
   subtitle: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.md, color: COLORS.sub, marginTop: SPACING.sm, lineHeight: 21 },
   points: { gap: SPACING.md, marginVertical: SPACING.xxl },

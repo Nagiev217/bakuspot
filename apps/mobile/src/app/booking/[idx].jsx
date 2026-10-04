@@ -18,6 +18,7 @@ import { normalizePhone } from '@/utils/phone';
 import PressableScale from '@/components/PressableScale';
 import { dowShort, dayMonth } from '@/utils/i18n/dates';
 import { t, tn } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const stepTitles = () => [t('booking_idx.1'), t('booking_idx.2'), t('booking_idx.3'), t('common.50')];
 const DAYS_WINDOW = 14;
@@ -46,6 +47,7 @@ function formatBakuDateTime(isoUtc) {
 }
 
 export default function Booking() {
+  const safeTop = useSafeTop(8);
   const params = useLocalSearchParams();
   const businessId = params.idx;
   const uid = useAuthStore((s) => s.uid);
@@ -231,7 +233,7 @@ export default function Booking() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.headerBar}>
+      <View style={[styles.headerBar, { paddingTop: safeTop }]}>
         <View style={styles.headerRow}>
           <PressableScale style={styles.backButton} onPress={stepBack}>
             <ArrowLeft size={17} color={COLORS.ink} />
@@ -372,6 +374,7 @@ export default function Booking() {
 }
 
 function ConfirmScreen({ business, tint, booking, onDone }) {
+  const safeTop = useSafeTop(44);
   // Момент максимальной очевидной пользы для просьбы разрешения на push —
   // клиент только что записался и хочет получить подтверждение/напоминание.
   // registerForPush() сама тихо no-op'ает при отказе/эмуляторе.
@@ -387,7 +390,7 @@ function ConfirmScreen({ business, tint, booking, onDone }) {
   ];
 
   return (
-    <View style={styles.confirmScreen}>
+    <View style={[styles.confirmScreen, { paddingTop: safeTop }]}>
       <View style={styles.confirmIcon}>
         <Clock size={30} color={COLORS.indigo} strokeWidth={2.2} />
       </View>
@@ -433,7 +436,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, padding: SPACING.xl, textAlign: 'center' },
   errorInline: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, marginBottom: SPACING.md },
-  headerBar: { paddingTop: 52, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  headerBar: { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
   backButton: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   stepTitle: { fontFamily: FONT.bold, fontSize: 16, color: COLORS.ink, letterSpacing: -0.3 },
@@ -510,7 +513,7 @@ const styles = StyleSheet.create({
   ctaText: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.base, color: COLORS.white },
   ctaTextOff: { color: '#A9B0BE' },
 
-  confirmScreen: { flex: 1, backgroundColor: COLORS.white, paddingTop: 88, paddingHorizontal: SPACING.xl, paddingBottom: 30 },
+  confirmScreen: { flex: 1, backgroundColor: COLORS.white, paddingHorizontal: SPACING.xl, paddingBottom: 30 },
   confirmIcon: { width: 66, height: 66, borderRadius: RADIUS.xl, backgroundColor: COLORS.indigo50, alignItems: 'center', justifyContent: 'center' },
   confirmTitle: { fontFamily: FONT.extrabold, fontSize: 27, color: COLORS.ink, letterSpacing: -0.6, marginTop: 22 },
   confirmSub: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.md, color: COLORS.sub, marginTop: 8, lineHeight: 21 },

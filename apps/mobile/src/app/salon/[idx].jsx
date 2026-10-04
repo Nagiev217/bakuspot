@@ -19,6 +19,8 @@ import { useAuthStore } from '@/utils/auth/store';
 import StarBadge from '@/components/StarBadge';
 import SalonLocation from '@/components/SalonLocation';
 import { t, tn } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
+import ReportReviewButton from '@/components/ReportReviewButton';
 
 // Азербайджан — UTC+4 без перехода на летнее время (та же ручная арифметика,
 // что и в booking/[idx].jsx — надёжного доступа к базе IANA-таймзон на
@@ -32,6 +34,7 @@ function formatReviewDate(isoUtc) {
 const reviewsLabel = (n) => tn('plural.reviews', n);
 
 export default function SalonDetail() {
+  const safeTop = useSafeTop(8);
   const { idx: businessId } = useLocalSearchParams();
   const uid = useAuthStore((s) => s.uid);
   const [business, setBusiness] = useState(null);
@@ -143,10 +146,10 @@ export default function SalonDetail() {
               ))}
             </View>
           )}
-          <PressableScale style={styles.backButton} onPress={() => router.back()}>
+          <PressableScale style={[styles.backButton, { top: safeTop }]} onPress={() => router.back()}>
             <ArrowLeft size={17} color={COLORS.ink} />
           </PressableScale>
-          <PressableScale style={styles.favButton} onPress={toggleFavorite}>
+          <PressableScale style={[styles.favButton, { top: safeTop }]} onPress={toggleFavorite}>
             <Heart size={18} color={favorite ? COLORS.danger : COLORS.ink} fill={favorite ? COLORS.danger : 'transparent'} />
           </PressableScale>
         </View>
@@ -245,7 +248,10 @@ export default function SalonDetail() {
                     <StarBadge rating={r.rating} />
                   </View>
                   {r.comment && <Text style={styles.reviewComment}>{r.comment}</Text>}
-                  <Text style={styles.reviewDate}>{formatReviewDate(r.created_at)}</Text>
+                  <View style={styles.reviewHeader}>
+                    <Text style={styles.reviewDate}>{formatReviewDate(r.created_at)}</Text>
+                    <ReportReviewButton reviewId={r.id} />
+                  </View>
                 </View>
               ))}
             </View>
@@ -279,7 +285,6 @@ const styles = StyleSheet.create({
   backButton: {
     position: 'absolute',
     left: 20,
-    top: 52,
     width: 38,
     height: 38,
     borderRadius: RADIUS.sm,
@@ -290,7 +295,6 @@ const styles = StyleSheet.create({
   favButton: {
     position: 'absolute',
     right: 20,
-    top: 52,
     width: 38,
     height: 38,
     borderRadius: RADIUS.sm,

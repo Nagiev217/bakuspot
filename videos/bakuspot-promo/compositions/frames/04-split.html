@@ -1,0 +1,75 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+@font-face { font-family: Manrope; font-weight: 500; src: url(assets/fonts/Manrope_500Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(assets/fonts/Manrope_600SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(assets/fonts/Manrope_700Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(assets/fonts/Manrope_800ExtraBold.ttf); }
+@font-face { font-family: IFB; font-weight: 800; src: url(assets/fonts/Inter_700Bold.ttf); }
+#root { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, IFB, sans-serif; -webkit-font-smoothing: antialiased; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+
+#f04-split-bg { position: absolute; inset: 0; background: #1A1F2B; }
+#f04-split-panel { position: absolute; left: 0; right: 0; top: 960px; height: 960px; background: #fff; border-radius: 48px 48px 0 0; overflow: hidden; transform-origin: 50% 0%; }
+#f04-split-shot { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
+#f04-split-or { position: absolute; left: 0; right: 0; top: 900px; text-align: center; z-index: 3; }
+#f04-split-orp { display: inline-block; background: #fff; color: #3D4EDB; font-weight: 800; font-size: 48px; padding: 16px 62px; border-radius: 100px; box-shadow: 0 10px 36px rgba(11,17,32,.22); }
+#f04-split-brand { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; z-index: 2; }
+#f04-split-brandp { display: inline-block; background: #3D4EDB; color: #fff; font-weight: 800; font-size: 44px; padding: 14px 44px; border-radius: 100px; letter-spacing: -0.01em; }
+
+#f04-split-chat { position: absolute; left: 0; right: 0; top: 0; height: 1100px; transform-origin: 50% 0%; }
+#f04-split-head { position: absolute; left: 0; right: 0; top: 0; height: 260px; background: #141822; }
+#f04-split-hav { position: absolute; left: 76px; top: 150px; width: 84px; height: 84px; border-radius: 50%; background: #252B39; }
+#f04-split-hname { position: absolute; left: 186px; top: 150px; font-weight: 800; font-size: 44px; color: #C3CAD7; }
+#f04-split-hstat { position: absolute; left: 186px; top: 204px; font-weight: 600; font-size: 30px; color: #9AA3B5; }
+#f04-split-hstat2 { position: absolute; left: 186px; top: 204px; font-weight: 600; font-size: 30px; color: #9AA3B5; }
+#f04-split-clock { position: absolute; right: 76px; top: 160px; width: 200px; height: 64px; }
+.f04-split-tm { position: absolute; right: 0; top: 0; font-weight: 800; font-size: 54px; color: #C3CAD7; }
+.f04-split-bub { position: absolute; padding: 32px 42px; border-radius: 42px; font-weight: 600; font-size: 46px; line-height: 1.3; }
+.f04-split-ts { display: block; text-align: right; font-size: 30px; opacity: 0.6; margin-top: 10px; }
+#f04-split-me { right: 76px; top: 360px; background: #2F4A3A; color: #C9D6CC; border-bottom-right-radius: 10px; }
+#f04-split-them { left: 76px; top: 580px; background: #252B39; color: #9AA3B5; border-bottom-left-radius: 10px; min-width: 620px; }
+#f04-split-dots { left: 76px; top: 800px; background: #252B39; border-bottom-left-radius: 10px; display: flex; gap: 18px; padding: 40px 46px; }
+.f04-split-dot { width: 20px; height: 20px; border-radius: 50%; background: #9AA3B5; opacity: 0.35; }
+#f04-split-wait { position: absolute; left: 76px; top: 1360px; font-weight: 800; font-size: 108px; letter-spacing: -0.04em; color: #C3CAD7; }
+
+  </style>
+  <div data-hf-id="hf-8e6p" id="root" data-composition-id="04-split" data-width="1080" data-height="1920" data-duration="4.5">
+
+    <div data-hf-id="hf-fuzw" id="f04-split-bg" class="clip" data-start="0" data-duration="4.5" data-track-index="0"></div>
+
+    <div data-hf-id="hf-lmul" id="f04-split-chat">
+      <div data-hf-id="hf-pin9" id="f04-split-head">
+        <div data-hf-id="hf-csh4" id="f04-split-hav"></div><div data-hf-id="hf-zlc5" id="f04-split-hname">Salon</div>
+        <div data-hf-id="hf-nmfq" id="f04-split-hstat">onlayn</div><div data-hf-id="hf-opb0" id="f04-split-hstat2">yazır…</div>
+        <div data-hf-id="hf-kd8b" id="f04-split-clock"><div data-hf-id="hf-ik1l" class="f04-split-tm" id="f04-split-t1">14:02</div><div data-hf-id="hf-74sg" class="f04-split-tm" id="f04-split-t2">15:30</div><div data-hf-id="hf-nxlm" class="f04-split-tm" id="f04-split-t3">17:40</div></div>
+      </div>
+      <div data-hf-id="hf-k5j6" class="f04-split-bub" id="f04-split-me">Salam! Şənbə 15:00 boşdur?<span data-hf-id="hf-kroz" class="f04-split-ts">14:02</span></div>
+      <div data-hf-id="hf-ehcj" class="f04-split-bub" id="f04-split-them"><span data-hf-id="hf-47q0" id="f04-split-typed">Ustadan soruşub yazaram</span><span data-hf-id="hf-bpsf" class="f04-split-ts" id="f04-split-ts2">14:09</span></div>
+      <div data-hf-id="hf-m3hp" class="f04-split-bub" id="f04-split-dots"><div data-hf-id="hf-kx9f" class="f04-split-dot" id="f04-split-d0"></div><div data-hf-id="hf-erjm" class="f04-split-dot" id="f04-split-d1"></div><div data-hf-id="hf-atfl" class="f04-split-dot" id="f04-split-d2"></div></div>
+    </div>
+    <div data-hf-id="hf-ifjp" id="f04-split-wait">Və gözləyirsən.</div>
+
+    <div data-hf-id="hf-6rfg" id="f04-split-panel" data-layout-allow-overflow=""><img data-hf-id="hf-ji2k" id="f04-split-shot" data-layout-allow-overflow="" src="assets/app/02-salon.png" alt=""></div>
+    <div data-hf-id="hf-ss1s" id="f04-split-or"><span data-hf-id="hf-zngu" id="f04-split-orp">və ya</span></div>
+
+  </div>
+  <script>
+    (function () {
+      const P = "#f04-split-";
+      const tl = gsap.timeline({ paused: true });
+
+      tl.set([P + "t1", P + "t2", P + "hstat"], { opacity: 0 }, 0);
+      tl.set([P + "d0", P + "d1", P + "d2"], { opacity: 0.35 }, 0);
+      tl.fromTo(P + "chat", { scale: 1, opacity: 1, filter: "saturate(1)" }, { scale: 0.86, opacity: 0.55, filter: "saturate(0.2)", duration: 0.8, ease: "power2.inOut" }, 0);
+      tl.fromTo(P + "wait", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 0);
+      tl.fromTo(P + "panel", { y: 960 }, { y: 0, duration: 0.9, ease: "power3.out" }, 0.8);
+      tl.fromTo(P + "orp", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 1.2);
+      tl.fromTo(P + "shot", { y: 0 }, { y: -60, duration: 1.6, ease: "power1.inOut" }, 2.4);
+      tl.fromTo(P + "panel", { scale: 1 }, { scale: 1.03, duration: 1.6, ease: "power1.inOut", immediateRender: false }, 2.4);
+      tl.to(P + "chat", { opacity: 0.4, duration: 1.2 }, 2.4);
+
+      window.__timelines["04-split"] = tl;
+    })();
+  </script>
+</template>

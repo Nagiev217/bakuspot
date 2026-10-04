@@ -15,8 +15,10 @@ import { listCategories } from '@/utils/supabase/catalog';
 import { t, categoryName } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 export default function BusinessSettingsScreen() {
+  const safeTop = useSafeTop(12, { modal: true });
   const { businessId } = useLocalSearchParams();
   const [categories, setCategories] = useState([]);
   const [form, setForm] = useState(null);
@@ -106,7 +108,7 @@ export default function BusinessSettingsScreen() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => router.back()}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -200,11 +202,14 @@ export default function BusinessSettingsScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
-  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   content: { padding: SPACING.xl, paddingTop: SPACING.sm, gap: SPACING.md },
-  photoBox: { height: 150, borderRadius: RADIUS.xl, backgroundColor: COLORS.surface, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  // Пропорции как у обложки в каталоге и на странице салона (~16:10): раньше
+  // рамка была 150 по высоте на всю ширину (~2.3:1) и срезала фото сверху и
+  // снизу сильнее, чем его видят клиенты.
+  photoBox: { width: '100%', aspectRatio: 16 / 10, borderRadius: RADIUS.xl, backgroundColor: COLORS.surface, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   // Явные размеры вместо absoluteFillObject: expo-image ничего не рисует,
   // когда размер задан только парой left/right + top/bottom без width/height.
   // photoBox задаёт размер сам, поэтому 100% — тот же результат, но рабочий.

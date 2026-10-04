@@ -15,6 +15,7 @@ import SignInPrompt from '@/components/SignInPrompt';
 import StarBadge from '@/components/StarBadge';
 import { dowShort, dayMonthShort } from '@/utils/i18n/dates';
 import { t } from '@/utils/i18n';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 // PostgREST может вернуть обратную embedded-связь (reviews.booking_id —
 // unique FK) и как массив, и как одиночный объект в зависимости от версии —
@@ -53,6 +54,7 @@ function formatBaku(isoUtc) {
 }
 
 export default function Bookings() {
+  const safeTop = useSafeTop(12);
   const uid = useAuthStore((s) => s.uid);
   const [tab, setTab] = useState('up');
   const [bookings, setBookings] = useState([]);
@@ -118,7 +120,7 @@ export default function Bookings() {
   if (!loading && !uid) {
     return (
       <View style={styles.screen}>
-        <View style={styles.header}>
+        <View style={[styles.header, { paddingTop: safeTop }]}>
           <Text style={styles.title}>{t('client_tabs_bookings.7')}</Text>
         </View>
         <SignInPrompt
@@ -132,7 +134,7 @@ export default function Bookings() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: safeTop }]}>
         <Text style={styles.title}>{t('client_tabs_bookings.7')}</Text>
         <View style={styles.segment}>
           <PressableScale style={[styles.segTab, tab === 'up' && styles.segTabOn]} onPress={() => setTab('up')}>
@@ -286,7 +288,7 @@ function statusLabel(b) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: COLORS.white },
-  header: { paddingTop: 56, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  header: { paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   title: { fontFamily: FONT.extrabold, fontSize: TEXT_SIZE.xxl, color: COLORS.ink, letterSpacing: -0.6 },
   segment: { flexDirection: 'row', gap: 4, marginTop: SPACING.lg, padding: 4, backgroundColor: COLORS.surface, borderRadius: 14 },
   segTab: { flex: 1, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },

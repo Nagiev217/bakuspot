@@ -15,10 +15,12 @@ import DateTimeGrid, { bakuToday } from '@/components/DateTimeGrid';
 import { t } from '@/utils/i18n';
 import { friendlyError } from '@/utils/errors';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { useSafeTop } from '@/utils/useSafeTop';
 
 const steps = () => [t('common.58'), t('common.21'), t('common.60'), t('common.32')];
 
 export default function ManualBooking() {
+  const safeTop = useSafeTop(8, { modal: true });
   const { businessId } = useLocalSearchParams();
   const [services, setServices] = useState([]);
   const [masters, setMasters] = useState([]);
@@ -116,7 +118,7 @@ export default function ManualBooking() {
 
   return (
     <View style={styles.screen}>
-      <View style={styles.headerBar}>
+      <View style={[styles.headerBar, { paddingTop: safeTop }]}>
         <PressableScale style={styles.backButton} onPress={() => (step === 1 ? router.back() : setStep((s) => s - 1))}>
           <ArrowLeft size={17} color={COLORS.ink} />
         </PressableScale>
@@ -216,7 +218,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.white },
   errorText: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, padding: SPACING.xl, textAlign: 'center' },
   errorInline: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.danger, marginBottom: SPACING.md },
-  headerBar: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingTop: 52, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
+  headerBar: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.xl, paddingBottom: SPACING.md },
   backButton: { width: 38, height: 38, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: FONT.bold, fontSize: 16, color: COLORS.ink, letterSpacing: -0.3 },
   sub: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.sub, marginTop: 2 },
