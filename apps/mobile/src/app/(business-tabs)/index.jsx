@@ -34,7 +34,8 @@ function formatDateLabel(iso) {
 export default function BusinessToday() {
   const safeTop = useSafeTop(12);
   const businessId = useAuthStore((s) => s.businessId);
-  const isOwner = useAuthStore((s) => s.role === 'business_owner');
+  // TEMP: админ в бизнес-режиме (тестовый салон) — как владелец.
+  const isOwner = useAuthStore((s) => s.role === 'business_owner' || s.role === 'admin');
   const [business, setBusiness] = useState(null);
   const [todayBookings, setTodayBookings] = useState([]);
   const [nextDay, setNextDay] = useState(null); // { date, bookings } — ближайший день с записями, если сегодня пусто

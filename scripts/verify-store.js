@@ -181,7 +181,7 @@ async function book(client, s, date, start) {
       await admin.from('bookings').delete().eq('business_id', bid);
       await admin.from('business_members').delete().eq('business_id', bid);
       await admin.rpc('admin_unlink_business', { p_business_id: bid });
-      await admin.from('businesses').delete().eq('id', bid);
+      { const { error: delErr } = await admin.from('businesses').delete().eq('id', bid); if (delErr) console.error('⚠ салон не удалён при уборке:', delErr.message); }
     }
     for (const u of cleanup.users) await admin.auth.admin.deleteUser(u);
     console.log(failed ? `\nПровалено: ${failed}` : '\nВсе проверки прошли, тестовые данные удалены.');

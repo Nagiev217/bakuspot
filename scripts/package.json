@@ -16,6 +16,8 @@
     "journey": "node --env-file=.env journey.js",
     "verify-security": "node --env-file=.env verify-security.js",
     "verify-store": "node --env-file=.env verify-store.js",
+    "verify-billing": "node --env-file=.env verify-billing.js",
+    "verify-clients": "node --env-file=.env verify-clients.js",
     "load-test": "node --env-file=.env load-test.js",
     "make-admin": "node --env-file=.env make-admin.js"
   },

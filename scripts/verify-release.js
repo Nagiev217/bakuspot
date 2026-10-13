@@ -274,7 +274,7 @@ async function main() {
       // без отвязки через admin_unlink_business (0011) delete упал бы молча
       // (тот же баг, что уже однажды нашли в verify-selfserve.js).
       await admin.rpc('admin_unlink_business', { p_business_id: businessId });
-      await admin.from('businesses').delete().eq('id', businessId);
+      { const { error: delErr } = await admin.from('businesses').delete().eq('id', businessId); if (delErr) console.error('⚠ салон не удалён при уборке:', delErr.message); }
     }
     await admin.auth.admin.deleteUser(owner.uid);
     if (!clientDeleted) await admin.auth.admin.deleteUser(client.uid);

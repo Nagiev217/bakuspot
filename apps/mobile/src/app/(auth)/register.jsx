@@ -7,7 +7,7 @@ import { supabase } from '@/utils/supabase/config';
 import { buildSession } from '@/utils/supabase/profile';
 import { useAuthStore } from '@/utils/auth/store';
 import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
-import { PRIVACY_POLICY_URL, TERMS_URL } from '@/utils/legal';
+import { privacyPolicyUrl, termsUrl } from '@/utils/legal';
 import { t, getLang } from '@/utils/i18n';
 import { normalizePhone } from '@/utils/phone';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
@@ -107,8 +107,8 @@ export default function Register() {
       </PressableScale>
 
       <Text style={styles.legalText}>{t('auth_register.6')}{' '}
-        <Text style={styles.legalLink} onPress={() => WebBrowser.openBrowserAsync(TERMS_URL)}>{t('auth_register.7')}</Text>{' '}{t('auth_register.8')}{' '}
-        <Text style={styles.legalLink} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}>{t('auth_register.9')}</Text>
+        <Text style={styles.legalLink} onPress={() => WebBrowser.openBrowserAsync(termsUrl(getLang()))}>{t('auth_register.7')}</Text>{' '}{t('auth_register.8')}{' '}
+        <Text style={styles.legalLink} onPress={() => WebBrowser.openBrowserAsync(privacyPolicyUrl(getLang()))}>{t('auth_register.9')}</Text>
       </Text>
 
       <Link

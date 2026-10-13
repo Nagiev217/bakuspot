@@ -15,11 +15,13 @@ import { bakuToday, addDaysISO } from '@/components/DateTimeGrid';
 import { dowShort, dayMonthShort } from '@/utils/i18n/dates';
 import { t, tn } from '@/utils/i18n';
 import { useSafeTop } from '@/utils/useSafeTop';
+import { friendlyError } from '@/utils/errors';
 
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1); // пилюля движется по экрану, не входит/выходит
 const DISPLAY_START = 9 * 60;
 const DISPLAY_END = 21 * 60;
 const HOUR_H = 76;
+const BLOCK_MIN_H = 24; // одна строка 11 px + компактные отступы
 const HOURS = Array.from({ length: (DISPLAY_END - DISPLAY_START) / 60 }, (_, i) => `${String(9 + i).padStart(2, '0')}:00`);
 
 function localMinutes(isoUtc) {
@@ -30,8 +32,9 @@ function dowOf(iso) {
   return new Date(`${iso}T00:00:00Z`).getUTCDay();
 }
 
-// Загружает мастеров + брони на выбранный день (и на всю неделю, если
-// открыта вкладка "Неделя"). Обычный кастомный хук — вызывается
+// Загружает мастеров + брони на выбранный день и на 7 дней вперёд (неделя
+// нужна и во вкладке «День» — для красных точек над днями с записями).
+// Обычный кастомный хук — вызывается
 // безусловно на каждом рендере, как того требуют Rules of Hooks.
 function useCalendarData(businessId, view, selectedDate) {
   const [masters, setMasters] = useState([]);
@@ -57,14 +60,14 @@ function useCalendarData(businessId, view, selectedDate) {
     Promise.all([
       listMasters(businessId),
       listBusinessBookings({ businessId, from: selectedDate, days: 1 }),
-      view === 'week' ? listBusinessBookings({ businessId, from: weekStart, days: 7 }) : Promise.resolve([]),
+      listBusinessBookings({ businessId, from: weekStart, days: 7 }),
       view === 'history' ? listBusinessHistory(businessId) : Promise.resolve([]),
     ])
       .then(([m, bk, wk, hist]) => {
         if (cancelled) return;
         setMasters(m);
         setBookings(bk);
-        if (view === 'week') setWeekBookings(wk);
+        setWeekBookings(wk);
         if (view === 'history') setHistoryBookings(hist);
         loadedOnce.current = true;
       })
@@ -112,6 +115,13 @@ export default function BusinessCalendar() {
   const staffMasterId = useAuthStore((s) => (s.role === 'staff' ? s.masterId : null));
   const masters = staffMasterId ? allMasters.filter((m) => m.id === staffMasterId) : allMasters;
   const masterName = useCallback((id) => masters.find((m) => m.id === id)?.name || t('common.21'), [masters]);
+  // Дни с активными записями (заявка, предложенное время, подтверждённая) —
+  // красная точка над днём. Мастеру сервер и так отдаёт только его записи.
+  const busyDays = new Set(
+    weekBookings
+      .filter((b) => ['pending', 'proposed', 'confirmed'].includes(b.status))
+      .map((b) => new Date(new Date(b.starts_at).getTime() + 4 * 3600000).toISOString().slice(0, 10))
+  );
 
   // Любая активная запись открывает экран записи салона: заявка — принять /
   // другое время / отклонить; подтверждённая — позвонить, перенести,
@@ -184,6 +194,7 @@ export default function BusinessCalendar() {
               <PressableScale key={iso} style={[styles.dayChip, dayIdx === i && styles.dayChipOn]} onPress={() => setDayIdx(i)}>
                 <Text style={[styles.dayDow, dayIdx === i && styles.dayTextOn]}>{dowShort(dowOf(iso))}</Text>
                 <Text style={[styles.dayNum, dayIdx === i && styles.dayTextOn]}>{iso.slice(8, 10)}</Text>
+                {busyDays.has(iso) && <View style={styles.dayDot} accessibilityLabel={t('calendar.hasBookings')} />}
               </PressableScale>
             ))}
           </ScrollView>
@@ -228,7 +239,10 @@ export default function BusinessCalendar() {
                         const startMin = localMinutes(b.starts_at);
                         const endMin = localMinutes(b.ends_at);
                         const top = ((startMin - DISPLAY_START) / 60) * HOUR_H;
-                        const height = Math.max(((endMin - startMin) / 60) * HOUR_H - 3, 20);
+                        // Минимум — одна строка текста (раньше было 20 px: отступы съедали
+                        // почти всё, и у коротких записей виднелась только полоска).
+                        const height = Math.max(((endMin - startMin) / 60) * HOUR_H - 3, BLOCK_MIN_H);
+                        const compact = height < 40;
                         const isPast = new Date(b.starts_at).getTime() < Date.now();
                         const isRequest = b.status !== 'confirmed';
                         return (
@@ -238,14 +252,17 @@ export default function BusinessCalendar() {
                               styles.block,
                               { top, height, backgroundColor: COLORS.indigo100, borderLeftColor: COLORS.indigo },
                               isRequest && styles.blockRequest,
+                              compact && styles.blockCompact,
                             ]}
                             onPress={() => handleBookingTap(b)}
                           >
                             <Text numberOfLines={1} style={styles.blockClient}>
                               {isRequest ? (b.status === 'pending' ? t('business_tabs_calendar.7') : t('business_tabs_calendar.8')) : ''}
                               {b.client_name || t('common.22')}
+                              {/* Короткая запись: услуга в той же строке, второй строке места нет. */}
+                              {compact && b.service_name ? <Text style={styles.blockServiceInline}>{` · ${b.service_name}`}</Text> : null}
                             </Text>
-                            {height > 40 && <Text numberOfLines={1} style={styles.blockService}>{b.service_name}</Text>}
+                            {!compact && <Text numberOfLines={1} style={styles.blockService}>{b.service_name}</Text>}
                             {/* Точка-подсказка: прошедшую бронь можно тапнуть и отметить визит. */}
                             {isPast && height > 40 && <View style={styles.blockPastDot} />}
                           </PressableScale>
@@ -353,9 +370,11 @@ const styles = StyleSheet.create({
   segTab: { height: 32, paddingHorizontal: 14, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   segText: { fontFamily: FONT.bold, fontSize: 12.5, color: COLORS.sub },
   segTextOn: { color: COLORS.ink },
-  daysRow: { gap: SPACING.sm, marginTop: SPACING.md, paddingBottom: 2 },
+  daysRow: { gap: SPACING.sm, marginTop: SPACING.sm, paddingTop: 6, paddingRight: 6, paddingBottom: 2 },
   dayChip: { width: 52, paddingVertical: 9, borderRadius: 15, borderWidth: 1.5, borderColor: COLORS.border, alignItems: 'center' },
   dayChipOn: { backgroundColor: COLORS.indigo, borderColor: COLORS.indigo },
+  // Красная точка над днём с записями: белая обводка отделяет её и от белой, и от индиго-плашки.
+  dayDot: { position: 'absolute', top: -5, right: -5, width: 12, height: 12, borderRadius: 6, backgroundColor: COLORS.danger, borderWidth: 2, borderColor: COLORS.white },
   dayDow: { fontFamily: FONT.semibold, fontSize: 10.5, color: COLORS.ink, opacity: 0.65 },
   dayNum: { fontFamily: FONT.extrabold, fontSize: 15, color: COLORS.ink, marginTop: 5, letterSpacing: -0.3 },
   dayTextOn: { color: COLORS.white, opacity: 1 },
@@ -365,7 +384,9 @@ const styles = StyleSheet.create({
   hourLabel: { fontFamily: FONT.semibold, fontSize: 10.5, color: COLORS.subLight, paddingTop: 6 },
   blockRequest: { backgroundColor: '#FFF4E0', borderLeftColor: COLORS.warning, borderStyle: 'dashed', borderWidth: 1, borderColor: COLORS.warning },
   block: { position: 'absolute', left: 0, right: 0, padding: 7, paddingHorizontal: 8, borderLeftWidth: 3, borderRadius: 11, overflow: 'hidden' },
-  blockClient: { fontFamily: FONT.bold, fontSize: 11, color: COLORS.ink },
+  blockCompact: { paddingVertical: 4, justifyContent: 'center' },
+  blockClient: { fontFamily: FONT.bold, fontSize: 11, lineHeight: 14, color: COLORS.ink },
+  blockServiceInline: { fontFamily: FONT.medium, color: '#5B6478' },
   blockService: { fontFamily: FONT.medium, fontSize: 10, color: '#5B6478', marginTop: 3 },
   blockPastDot: { position: 'absolute', top: 6, right: 6, width: 6, height: 6, borderRadius: 3, backgroundColor: COLORS.indigo },
   weekList: { padding: SPACING.xl, gap: SPACING.sm },

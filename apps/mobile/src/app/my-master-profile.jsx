@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   content: { padding: SPACING.xl, paddingTop: SPACING.sm, gap: SPACING.sm, alignItems: 'stretch' },
   avatar: { alignSelf: 'center', width: 120, height: 120, borderRadius: 60, overflow: 'hidden', backgroundColor: COLORS.surface },
   avatarImg: { width: '100%', height: '100%' },
-  avatarOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 12, backgroundColor: 'rgba(11,17,32,.18)' },
+  avatarOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 12, backgroundColor: 'rgba(11,17,32,.18)' },
   name: { alignSelf: 'center', fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, marginTop: SPACING.sm },
   hint: { alignSelf: 'center', textAlign: 'center', fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.sub, marginBottom: SPACING.md },
   label: { fontFamily: FONT.semibold, fontSize: TEXT_SIZE.sm, color: COLORS.ink },

@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   mapToggle: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 38, paddingHorizontal: 13, borderRadius: 13, backgroundColor: COLORS.ink },
   mapToggleText: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.sm, color: COLORS.white },
   mapBox: { height: 300, borderRadius: RADIUS.lg, overflow: 'hidden', backgroundColor: COLORS.surface },
-  mapEmpty: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', padding: SPACING.xl, backgroundColor: 'rgba(255,255,255,.7)' },
+  mapEmpty: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', padding: SPACING.xl, backgroundColor: 'rgba(255,255,255,.7)' },
   mapEmptyText: { fontFamily: FONT.semibold, fontSize: TEXT_SIZE.sm, color: COLORS.ink, textAlign: 'center' },
   pricePin: { paddingVertical: 7, paddingHorizontal: 11, borderRadius: 11, backgroundColor: COLORS.indigo, maxWidth: 160 },
   pricePinText: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.sm, color: COLORS.white },

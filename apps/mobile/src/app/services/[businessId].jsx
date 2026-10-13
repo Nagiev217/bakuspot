@@ -74,7 +74,7 @@ export default function ServicesScreen() {
     const durationMin = Number(form.durationMin);
     if (!name) return setError(t('services_businessId.1'));
     if (!Number.isFinite(price) || price < 0) return setError(t('services_businessId.2'));
-    if (!Number.isInteger(durationMin) || durationMin <= 0) return setError(t('services_businessId.3'));
+    if (!Number.isInteger(durationMin) || durationMin <= 0 || durationMin > 600) return setError(t('services_businessId.3'));
 
     setSaving(true);
     try {

@@ -3,7 +3,7 @@ import { Redirect } from 'expo-router';
 import { useAuthStore } from '@/utils/auth/store';
 
 export default function Index() {
-  const { status, role, mode, mustChangePassword } = useAuthStore();
+  const { status, role, mode, mustChangePassword, businessId } = useAuthStore();
 
   if (status === 'loading') return null;
   // Гость смотрит каталог свободно (App Store Guideline 5.1.1) — экраны,
@@ -20,7 +20,8 @@ export default function Index() {
   if (mustChangePassword) return <Redirect href="/(auth)/change-password" />;
 
   if (role === 'admin' && mode === 'admin') return <Redirect href="/(admin-tabs)" />;
-  const isBusinessSide = role === 'business_owner' || role === 'staff';
+  // TEMP: админ с тестовым салоном (scripts/dev-admin-salon.js) тоже может зайти в бизнес-режим.
+  const isBusinessSide = role === 'business_owner' || role === 'staff' || (role === 'admin' && !!businessId);
   if (isBusinessSide && mode === 'business') return <Redirect href="/(business-tabs)" />;
   return <Redirect href="/(client-tabs)" />;
 }

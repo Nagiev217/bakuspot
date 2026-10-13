@@ -136,7 +136,7 @@ async function main() {
       // именно так эта проверка два раза подряд не удалила за собой тестовые
       // бизнес и владельца, пока баг не вскрылся вручную.
       await admin.rpc('admin_unlink_business', { p_business_id: businessId });
-      await admin.from('businesses').delete().eq('id', businessId);
+      { const { error: delErr } = await admin.from('businesses').delete().eq('id', businessId); if (delErr) console.error('⚠ салон не удалён при уборке:', delErr.message); }
     }
     await admin.auth.admin.deleteUser(owner.uid);
     await admin.auth.admin.deleteUser(client.uid);

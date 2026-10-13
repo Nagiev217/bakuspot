@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "BookSpot",
+    "name": "BakuSpot",
     "slug": "bookspot",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,6 +12,9 @@
       "bundleIdentifier": "com.bookspot.app",
       "buildNumber": "1",
       "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
         "LSApplicationQueriesSchemes": [
@@ -25,7 +28,7 @@
     "android": {
       "package": "com.bookspot.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#044392",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -41,9 +44,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#2563EB",
+          "backgroundColor": "#044392",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 180
         }
       ],
       [
@@ -57,7 +60,7 @@
       [
         "expo-notifications",
         {
-          "color": "#2563EB"
+          "color": "#044392"
         }
       ],
       [

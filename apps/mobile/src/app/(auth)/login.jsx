@@ -61,7 +61,7 @@ export default function Login() {
       bottomOffset={24}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.title}>BookSpot</Text>
+      <Text style={styles.title}>BakuSpot</Text>
       <Text style={styles.subtitle}>{t('auth_login.1')}</Text>
 
       {!IS_SUPABASE_READY && (

@@ -3,10 +3,10 @@
 // заявок на «Сегодня», из календаря и по push «Новая заявка».
 // Ответить может мастер этой записи (со своим логином) или владелец салона —
 // это же проверяет сервер (require_booking_staff).
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Alert, Linking } from 'react-native';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { ArrowLeft, Phone } from 'lucide-react-native';
+import { ArrowLeft, Phone, TriangleAlert, Star } from 'lucide-react-native';
 import PressableScale from '@/components/PressableScale';
 import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
 import { getBookingRequest, completeBooking } from '@/utils/supabase/business';
@@ -17,6 +17,8 @@ import { friendlyError } from '@/utils/errors';
 import { dowShort, dayMonthShort } from '@/utils/i18n/dates';
 import { t } from '@/utils/i18n';
 import { useSafeTop } from '@/utils/useSafeTop';
+import { useAuthStore } from '@/utils/auth/store';
+import { listClients } from '@/utils/supabase/clients';
 
 const DAYS_WINDOW = 14;
 
@@ -41,8 +43,12 @@ export default function BookingRequest() {
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const isOwner = useAuthStore((s) => s.role === 'business_owner' || s.role === 'admin');
   const [busy, setBusy] = useState(null); // 'accept' | 'decline' | 'propose'
   const [actionError, setActionError] = useState(null);
+  // Что мы уже знаем об этом клиенте (0045). Нужно ровно здесь: владелец
+  // решает, принимать заявку, и неявки в прошлом — главный довод.
+  const [clientStats, setClientStats] = useState(null);
 
   // Выбор другого времени — раскрывается по кнопке, как экран переноса.
   const [proposing, setProposing] = useState(false);
@@ -63,6 +69,23 @@ export default function BookingRequest() {
   }, [bookingId]);
 
   useFocusEffect(load);
+
+  // База клиентов доступна только владельцу — мастеру этот запрос вернёт
+  // отказ, и это нормально: блок просто не появится.
+  const phone = booking?.client_phone;
+  useEffect(() => {
+    if (!isOwner || !phone) return;
+    let cancelled = false;
+    listClients({ query: phone })
+      .then((list) => {
+        if (cancelled) return;
+        setClientStats((list || []).find((c) => c.phone === phone) ?? null);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isOwner, phone]);
 
   function loadAvailability(b) {
     setAvailLoading(true);
@@ -217,6 +240,24 @@ export default function BookingRequest() {
             </PressableScale>
           ) : null}
         </View>
+
+        {clientStats && (clientStats.no_shows > 0 || clientStats.visits > 0 || clientStats.note) ? (
+          <View style={[styles.clientHint, clientStats.no_shows > 0 && styles.clientHintWarn]}>
+            {clientStats.no_shows > 0 ? (
+              <TriangleAlert size={15} color={COLORS.danger} />
+            ) : (
+              <Star size={15} color={COLORS.star} fill={clientStats.is_vip ? COLORS.star : 'transparent'} />
+            )}
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[styles.clientHintText, clientStats.no_shows > 0 && { color: COLORS.danger }]}>
+                {clientStats.no_shows > 0
+                  ? t('booking_request_bookingId.30', { n: clientStats.no_shows, visits: clientStats.visits })
+                  : t('booking_request_bookingId.31', { visits: clientStats.visits })}
+              </Text>
+              {clientStats.note ? <Text style={styles.clientHintNote}>{clientStats.note}</Text> : null}
+            </View>
+          </View>
+        ) : null}
 
         <View style={styles.detailsCard}>
           {rows.map((r) => (
@@ -375,6 +416,10 @@ const styles = StyleSheet.create({
   whenText: { fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4, marginTop: 6 },
   whenSub: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: '#5B6478', marginTop: 6 },
   clientRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, marginTop: SPACING.lg },
+  clientHint: { flexDirection: 'row', alignItems: 'flex-start', gap: SPACING.sm, padding: 12, borderRadius: RADIUS.sm, backgroundColor: COLORS.surface, marginBottom: SPACING.md },
+  clientHintWarn: { backgroundColor: 'rgba(208,65,47,.07)' },
+  clientHintText: { fontFamily: FONT.semibold, fontSize: TEXT_SIZE.sm, color: COLORS.ink },
+  clientHintNote: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.xs, color: COLORS.sub, marginTop: 3 },
   clientName: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.lg, color: COLORS.ink },
   clientPhone: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.sub, marginTop: 3 },
   callButton: { width: 44, height: 44, borderRadius: RADIUS.sm, backgroundColor: COLORS.indigo50, alignItems: 'center', justifyContent: 'center' },

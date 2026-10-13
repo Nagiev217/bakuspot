@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   // когда размер задан только парой left/right + top/bottom без width/height.
   // photoBox задаёт размер сам, поэтому 100% — тот же результат, но рабочий.
   photoImg: { width: '100%', height: '100%' },
-  photoOverlay: { alignItems: 'center', justifyContent: 'center', gap: 4, backgroundColor: 'rgba(11,17,32,.35)', ...StyleSheet.absoluteFillObject },
+  photoOverlay: { alignItems: 'center', justifyContent: 'center', gap: 4, backgroundColor: 'rgba(11,17,32,.35)', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
   locationRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, minHeight: 56, padding: SPACING.md, borderRadius: RADIUS.md, backgroundColor: COLORS.surfaceAlt },
   locationTitle: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.md, color: COLORS.ink },
   locationSub: { fontFamily: FONT.medium, fontSize: TEXT_SIZE.sm, color: COLORS.sub, marginTop: 2 },

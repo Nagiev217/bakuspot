@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, TextInput, StyleSheet, ActivityIndicator, Alert, Keyboard } from 'react-native';
 import MapView from 'react-native-maps';
-import Animated from 'react-native-reanimated';
+import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { ArrowLeft, MapPin, LocateFixed, Search } from 'lucide-react-native';
@@ -40,8 +40,19 @@ export default function BusinessLocation() {
   const [detected, setDetected] = useState('');
   const [busy, setBusy] = useState(null); // 'search' | 'locate' | 'save'
   const [error, setError] = useState(null);
-  const [moving, setMoving] = useState(false);
   const reducedMotion = useReducedMotion();
+  // Подъём метки во время движения карты — анимационное значение, без
+  // setState: перерисовка экрана посреди жеста заново отдавала карте
+  // initialRegion и отбрасывала её назад («карта не двигается»).
+  const lift = useSharedValue(0);
+  const liftTo = (v) => {
+    lift.value = reducedMotion ? v : withTiming(v, { duration: 150 });
+  };
+  const pinStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -12 * lift.value }] }));
+  const shadowStyle = useAnimatedStyle(() => ({ opacity: lift.value }));
+  // Стартовая область карты — один раз, при первом известном центре. Дальше
+  // её не меняем: react-native-maps применяет новый initialRegion повторно.
+  const initialRegion = useRef(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -137,16 +148,18 @@ export default function BusinessLocation() {
     );
   }
 
+  if (!initialRegion.current) initialRegion.current = { ...center, ...ZOOM };
+
   return (
     <View style={styles.screen}>
       <MapView
         userInterfaceStyle="light"
         ref={mapRef}
         style={StyleSheet.absoluteFill}
-        initialRegion={{ ...center, ...ZOOM }}
-        onRegionChange={() => !moving && setMoving(true)}
+        initialRegion={initialRegion.current}
+        onRegionChange={() => liftTo(1)}
         onRegionChangeComplete={(r) => {
-          setMoving(false);
+          liftTo(0);
           setCenter({ latitude: r.latitude, longitude: r.longitude });
         }}
         onPress={(e) => e.nativeEvent?.coordinate && moveTo(e.nativeEvent.coordinate)}
@@ -157,15 +170,10 @@ export default function BusinessLocation() {
 
       {/* Метка в центре: кончик иглы — ровно в точке, которую сохраним. */}
       <View pointerEvents="none" style={styles.pinWrap}>
-        <Animated.View
-          style={[
-            !reducedMotion && { transitionProperty: 'transform', transitionDuration: '150ms', transitionTimingFunction: 'ease-out' },
-            { transform: [{ translateY: moving ? -12 : 0 }] },
-          ]}
-        >
+        <Animated.View style={pinStyle}>
           <MapPin size={40} color={COLORS.indigo} fill={COLORS.white} strokeWidth={2.2} />
         </Animated.View>
-        <View style={[styles.pinShadow, { opacity: moving ? 1 : 0 }]} />
+        <Animated.View style={[styles.pinShadow, shadowStyle]} />
       </View>
 
       <View style={[styles.top, { top: safeTop }]}>

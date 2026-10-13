@@ -213,7 +213,7 @@ async function main() {
       await admin.from('business_members').delete().eq('business_id', created.businessId);
       await admin.rpc('admin_unlink_business', { p_business_id: created.businessId });
       await admin.from('masters').update({ user_id: null }).eq('business_id', created.businessId);
-      await admin.from('businesses').delete().eq('id', created.businessId);
+      { const { error: delErr } = await admin.from('businesses').delete().eq('id', created.businessId); if (delErr) console.error('⚠ салон не удалён при уборке:', delErr.message); }
     }
     for (const uid of created.users) await admin.auth.admin.deleteUser(uid);
   }

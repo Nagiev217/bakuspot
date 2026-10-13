@@ -25,10 +25,12 @@ export async function setCachedRole(uid, role, businessId, masterId = null) {
 
 // Какие режимы (навигационные графы) доступны роли. Первый — режим по
 // умолчанию: admin открывает админку, владелец и мастер — бизнес-режим.
-function modesFor(role) {
+export function modesFor(role) {
   switch (role) {
     case 'admin':
-      return ['admin', 'client'];
+      // TEMP: 'business' — для тестов, если у админа есть свой тестовый салон
+      // (scripts/dev-admin-salon.js). Без салона кнопка «Бизнес» не появляется.
+      return ['admin', 'business', 'client'];
     case 'business_owner':
     case 'staff':
       return ['business', 'client'];

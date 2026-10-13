@@ -2,8 +2,10 @@
 // клиентского и бизнес-режима. Отличия от макета — только там, где у
 // макета демо-данные или несуществующие функции:
 //   • статистика — настоящая (визиты, избранное, отзывы), а не «4.9»;
-//   • тёмная карточка «Salonn Plus» (такой подписки нет) — переключатель
-//     Клиент ⇄ Бизнес/Админ; обычному клиенту — «Стать партнёром»;
+//   • переключатель режимов — отдельные сегменты в шапке (Админ / Бизнес /
+//     Клиент — только доступные аккаунту); тёмной карточки «Salonn Plus»
+//     (такой подписки нет) нет, вместо неё строка «Подключить салон»
+//     (гостю и клиенту) в блоке настроек;
 //   • «Способ оплаты» — информационная строка «На месте», без перехода.
 // Удаление аккаунта остаётся — его требует App Store (5.1.1(v)).
 import { useCallback, useState } from 'react';
@@ -24,15 +26,17 @@ import {
   Scissors,
   Settings,
   UserRound,
+  ShieldCheck,
+  Store,
 } from 'lucide-react-native';
 import { supabase } from '@/utils/supabase/config';
 import { deleteMyAccount, getMyContact, saveMyLang } from '@/utils/supabase/profile';
 import { getMyStats } from '@/utils/supabase/booking';
 import { formatPhone } from '@/utils/phone';
 import { useAuthStore } from '@/utils/auth/store';
-import { setCachedMode } from '@/utils/auth/roleCache';
+import { setCachedMode, modesFor } from '@/utils/auth/roleCache';
 import { COLORS, SPACING, RADIUS, FONT, TEXT_SIZE } from '@/theme/tokens';
-import { PRIVACY_POLICY_URL, TERMS_URL } from '@/utils/legal';
+import { privacyPolicyUrl, termsUrl } from '@/utils/legal';
 import PressableScale from '@/components/PressableScale';
 import SignInPrompt from '@/components/SignInPrompt';
 import LanguagePicker from '@/components/LanguagePicker';
@@ -55,9 +59,12 @@ export default function ProfileScreen() {
   const [notifOn, setNotifOn] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  const isBusinessSide = role === 'business_owner' || role === 'staff';
-  // Второй режим, кроме клиентского: админка или бизнес-режим.
-  const workMode = role === 'admin' ? 'admin' : isBusinessSide ? 'business' : null;
+  // TEMP: админ в бизнес-режиме со своим тестовым салоном — как владелец.
+  const adminAsOwner = role === 'admin' && !!businessId && mode === 'business';
+  const isBusinessSide = role === 'business_owner' || role === 'staff' || adminAsOwner;
+  // Режимы, между которыми может переключаться этот аккаунт (admin ⇄ client
+  // или business ⇄ client). Владелец без салона бизнес-режим не видит.
+  const modes = modesFor(role).filter((m) => m !== 'business' || businessId);
 
   useFocusEffect(
     useCallback(() => {
@@ -70,8 +77,8 @@ export default function ProfileScreen() {
     }, [uid])
   );
 
-  async function switchMode() {
-    const next = mode === 'client' ? workMode : 'client';
+  async function switchMode(next) {
+    if (next === mode) return;
     await setCachedMode(uid, next);
     setMode(next);
     // Не router.replace('/') — группы (client-tabs)/(business-tabs) не входят
@@ -84,8 +91,9 @@ export default function ProfileScreen() {
     router.replace('/(auth)/login');
   }
 
-  const openPrivacyPolicy = () => WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL);
-  const openTerms = () => WebBrowser.openBrowserAsync(TERMS_URL);
+  const openConnectSalon = () => router.push('/(client-tabs)/become-partner');
+  const openPrivacyPolicy = () => WebBrowser.openBrowserAsync(privacyPolicyUrl(lang));
+  const openTerms = () => WebBrowser.openBrowserAsync(termsUrl(lang));
 
   // Три языка — ровно три кнопки, больше Android в Alert не показывает;
   // закрыть можно тапом мимо.
@@ -152,6 +160,11 @@ export default function ProfileScreen() {
         <Text style={styles.title}>{t('common.14')}</Text>
         <SignInPrompt title={t('components_ProfileScreen.10')} subtitle={t('components_ProfileScreen.11')} redirect="/(client-tabs)/profile" />
         <LanguagePicker />
+        <View style={{ marginTop: SPACING.lg }}>
+          <Group title={t('profile.groupSettings')}>
+            <Row Icon={Store} label={t('profile.connectSalon')} onPress={openConnectSalon} last />
+          </Group>
+        </View>
         <View style={styles.legalRow}>
           <Pressable onPress={openPrivacyPolicy}>
             <Text style={styles.legalLink}>{t('components_ProfileScreen.12')}</Text>
@@ -165,27 +178,16 @@ export default function ProfileScreen() {
     );
   }
 
-  // Тёмная карточка: переключение режима или «Стать партнёром».
-  const switchCard = workMode
-    ? mode === 'client'
-      ? {
-          title: workMode === 'admin' ? t('profile.adminTitle') : t('profile.businessTitle'),
-          text: workMode === 'admin' ? t('profile.adminText') : t('profile.businessText'),
-          button: t('profile.switchGo'),
-          onPress: switchMode,
-        }
-      : { title: t('profile.clientTitle'), text: t('profile.clientText'), button: t('profile.switchGo'), onPress: switchMode }
-    : role === 'client'
-      ? { title: t('profile.partnerTitle'), text: t('profile.partnerText'), button: t('profile.more'), onPress: () => router.push('/(client-tabs)/become-partner') }
-      : null;
-
   const clientMode = mode === 'client';
   const langLabel = LANGUAGES.find((l) => l.code === lang)?.label;
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
       <View style={[styles.top, { paddingTop: safeTop }]}>
-        <Text style={styles.title}>{t('common.14')}</Text>
+        <View style={styles.titleRow}>
+          <Text style={styles.title}>{t('common.14')}</Text>
+          {modes.length > 1 && <ModeSwitch modes={modes} mode={mode} onChange={switchMode} />}
+        </View>
 
         <View style={styles.userRow}>
           <View style={styles.avatar}>
@@ -219,17 +221,6 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        {switchCard && (
-          <View style={styles.darkCard}>
-            <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={styles.darkTitle}>{switchCard.title}</Text>
-              <Text style={styles.darkText}>{switchCard.text}</Text>
-            </View>
-            <PressableScale style={styles.darkButton} onPress={switchCard.onPress}>
-              <Text style={styles.darkButtonText}>{switchCard.button}</Text>
-            </PressableScale>
-          </View>
-        )}
       </View>
 
       <View style={styles.groups}>
@@ -245,7 +236,7 @@ export default function ProfileScreen() {
             <Group title={t('profile.groupBusiness')}>
               <Row Icon={Star} label={t('common.73')} onPress={() => router.push(`/business-reviews/${businessId}`)} />
               {role === 'staff' && <Row Icon={UserRound} label={t('components_ProfileScreen.14')} onPress={() => router.push('/my-master-profile')} last />}
-              {role === 'business_owner' && (
+              {(role === 'business_owner' || adminAsOwner) && (
                 <>
                   <Row Icon={Scissors} label={t('common.48')} onPress={() => router.push(`/services/${businessId}`)} />
                   <Row Icon={Settings} label={t('common.66')} onPress={() => router.push(`/business-settings/${businessId}`)} last />
@@ -263,6 +254,8 @@ export default function ProfileScreen() {
             onPress={() => Linking.openSettings().catch(() => {})}
           />
           <Row Icon={Globe} label={t('lang.title')} hint={langLabel} onPress={chooseLanguage} />
+          {/* Владельцу и мастеру салон уже подключён, админу — создаёт он сам. */}
+          {role === 'client' && <Row Icon={Store} label={t('profile.connectSalon')} onPress={openConnectSalon} />}
           <Row Icon={CircleQuestionMark} label={t('profile.help')} onPress={openHelp} last />
         </Group>
 
@@ -316,6 +309,36 @@ function Row({ Icon, label, hint, onPress, last }) {
   );
 }
 
+// Сегменты режимов: иконка + подпись, активный — на белой плашке.
+const MODE_META = {
+  admin: { Icon: ShieldCheck, key: 'mode.admin' },
+  business: { Icon: Store, key: 'mode.business' },
+  client: { Icon: UserRound, key: 'mode.client' },
+};
+
+function ModeSwitch({ modes, mode, onChange }) {
+  return (
+    <View style={styles.modeSwitch} accessibilityRole="tablist" accessibilityLabel={t('mode.switchLabel')}>
+      {modes.map((m) => {
+        const { Icon, key } = MODE_META[m];
+        const on = m === mode;
+        return (
+          <PressableScale
+            key={m}
+            style={[styles.modeSeg, on && styles.modeSegOn]}
+            onPress={() => onChange(m)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+          >
+            <Icon size={14} color={on ? COLORS.indigo : COLORS.sub} strokeWidth={2.2} />
+            <Text style={[styles.modeText, on && styles.modeTextOn]}>{t(key)}</Text>
+          </PressableScale>
+        );
+      })}
+    </View>
+  );
+}
+
 function roleLabel(role) {
   switch (role) {
     case 'business_owner':
@@ -334,6 +357,12 @@ const styles = StyleSheet.create({
   guest: { flex: 1, padding: SPACING.xl, backgroundColor: COLORS.white },
   top: { paddingHorizontal: SPACING.xl, paddingBottom: 4 },
   title: { fontFamily: FONT.extrabold, fontSize: 26, color: COLORS.ink, letterSpacing: -0.8, lineHeight: 32 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACING.md },
+  modeSwitch: { flexDirection: 'row', padding: 3, borderRadius: RADIUS.pill, backgroundColor: COLORS.surface },
+  modeSeg: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 34, paddingHorizontal: 12, borderRadius: RADIUS.pill },
+  modeSegOn: { backgroundColor: COLORS.white, shadowColor: '#0B1120', shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  modeText: { fontFamily: FONT.semibold, fontSize: TEXT_SIZE.sm, color: COLORS.sub },
+  modeTextOn: { fontFamily: FONT.bold, color: COLORS.indigo },
   userRow: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 20 },
   avatar: { width: 72, height: 72, borderRadius: 26, backgroundColor: '#DCE1F0', alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: FONT.extrabold, fontSize: 24, color: '#5B6478', letterSpacing: -0.5 },
@@ -345,11 +374,6 @@ const styles = StyleSheet.create({
   stat: { flex: 1, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 20, backgroundColor: COLORS.surfaceAlt },
   statValue: { fontFamily: FONT.extrabold, fontSize: 20, color: COLORS.ink, letterSpacing: -0.4 },
   statLabel: { fontFamily: FONT.medium, fontSize: 11.5, color: COLORS.sub, marginTop: 6 },
-  darkCard: { flexDirection: 'row', alignItems: 'center', gap: 13, marginTop: 22, padding: SPACING.lg, borderRadius: 22, backgroundColor: COLORS.ink },
-  darkTitle: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.md, color: COLORS.white },
-  darkText: { fontFamily: FONT.medium, fontSize: 12, color: 'rgba(255,255,255,.6)', marginTop: 4, lineHeight: 17 },
-  darkButton: { minHeight: 44, paddingHorizontal: 14, borderRadius: 13, backgroundColor: COLORS.indigo, alignItems: 'center', justifyContent: 'center' },
-  darkButtonText: { fontFamily: FONT.bold, fontSize: TEXT_SIZE.sm, color: COLORS.white },
   groups: { paddingTop: 22, paddingHorizontal: SPACING.xl },
   group: { marginBottom: 22 },
   groupTitle: { fontFamily: FONT.semibold, fontSize: 11, color: COLORS.sub, letterSpacing: 1.3, textTransform: 'uppercase', marginBottom: 10 },
